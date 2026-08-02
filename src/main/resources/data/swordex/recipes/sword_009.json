@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:oak_planks"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_008"
+                      },
+                "C":  {
+                          "item":  "minecraft:cobblestone"
+                      },
+                "A":  {
+                          "item":  "minecraft:iron_nugget"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "CAC",
+                    " M ",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_009"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

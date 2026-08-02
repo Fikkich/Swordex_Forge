@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "C":  {
+                          "item":  "minecraft:cobblestone"
+                      },
+                "T":  {
+                          "item":  "minecraft:crafting_table"
+                      }
+            },
+    "category":  "misc",
+    "pattern":  [
+                    "CCC",
+                    "CTC",
+                    "CCC"
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:grand_forge"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

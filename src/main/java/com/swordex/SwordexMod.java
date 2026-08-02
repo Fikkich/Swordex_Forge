@@ -1,28 +1,26 @@
 package com.swordex;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.SoundType;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.material.MaterialColor;
+import net.minecraft.inventory.container.ContainerType;
+import net.minecraft.item.IItemTier;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.item.crafting.Ingredient;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.fml.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,73 +29,68 @@ import java.util.List;
 public final class SwordexMod {
     public static final String MOD_ID = "swordex";
 
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
-    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MOD_ID);
-    public static final DeferredRegister<CreativeModeTab> TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
-
-    public static final ToolMaterial SWORD_MATERIAL = new ToolMaterial(
-            BlockTags.INCORRECT_FOR_WOODEN_TOOL, 8192, 8.0F, 0.0F, 22, ItemTags.WOODEN_TOOL_MATERIALS);
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS =
+            DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
+    public static final DeferredRegister<ContainerType<?>> CONTAINERS =
+            DeferredRegister.create(ForgeRegistries.CONTAINERS, MOD_ID);
 
     public static final List<SwordDefinition> DEFINITIONS = new ArrayList<>();
     public static final List<RegistryObject<Item>> SWORDS = new ArrayList<>();
 
+    public static final IItemTier SWORD_MATERIAL = new IItemTier() {
+        @Override public int getUses() { return 8192; }
+        @Override public float getSpeed() { return 8.0F; }
+        @Override public float getAttackDamageBonus() { return 0.0F; }
+        @Override public int getLevel() { return 4; }
+        @Override public int getEnchantmentValue() { return 22; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.of(Items.STICK); }
+    };
+
     public static final RegistryObject<Block> GRAND_FORGE = BLOCKS.register("grand_forge",
-            () -> new GrandForgeBlock(BlockBehaviour.Properties.of()
-                    .setId(BLOCKS.key("grand_forge"))
-                    .mapColor(MapColor.METAL)
+            () -> new GrandForgeBlock(AbstractBlock.Properties
+                    .of(Material.METAL, MaterialColor.COLOR_PURPLE)
                     .strength(8.0F, 1200.0F)
                     .sound(SoundType.ANVIL)
                     .lightLevel(state -> 7)));
+
     public static final RegistryObject<Item> GRAND_FORGE_ITEM = ITEMS.register("grand_forge",
             () -> new SwordexForgeBlockItem(GRAND_FORGE.get(),
-                    new Item.Properties().setId(ITEMS.key("grand_forge")).fireResistant()));
+                    new Item.Properties().fireResistant().tab(SwordexMod.TAB)));
 
-    public static final RegistryObject<MenuType<GrandForgeMenu>> GRAND_FORGE_MENU =
-            MENUS.register("grand_forge", () -> new MenuType<>(GrandForgeMenu::new,
-                    net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
+    public static final RegistryObject<ContainerType<GrandForgeMenu>> GRAND_FORGE_MENU =
+            CONTAINERS.register("grand_forge", () -> new ContainerType<>(GrandForgeMenu::new));
 
-    public static final RegistryObject<CreativeModeTab> SWORD_TAB = TABS.register("swordex",
-            () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.swordex"))
-                    .icon(() -> SWORDS.get(99).get().getDefaultInstance())
-                    .displayItems((parameters, output) -> {
-                        output.accept(GRAND_FORGE_ITEM.get());
-                        SWORDS.forEach(entry -> output.accept(entry.get()));
-                    }).build());
+    public static final ItemGroup TAB = new ItemGroup("swordex") {
+        @Override public ItemStack makeIcon() {
+            return SWORDS.isEmpty() ? new ItemStack(Items.DIAMOND_SWORD)
+                    : new ItemStack(SWORDS.get(99).get());
+        }
+    };
 
     static {
         for (int i = 0; i < 100; i++) {
             SwordDefinition definition = SwordDefinition.create(i);
             DEFINITIONS.add(definition);
-            SWORDS.add(ITEMS.register(definition.id(), () -> new SwordexSwordItem(definition,
-                    new Item.Properties()
-                            .setId(ITEMS.key(definition.id()))
-                            .sword(SWORD_MATERIAL, definition.damage() - 1.0F, -2.4F)
-                            .durability(definition.durability())
-                            .fireResistant())));
+            SWORDS.add(ITEMS.register(definition.id(),
+                    () -> new SwordexSwordItem(definition, SWORD_MATERIAL,
+                            new Item.Properties().durability(definition.durability())
+                                    .fireResistant().tab(TAB))));
         }
     }
 
-    public SwordexMod(FMLJavaModLoadingContext context) {
-        var bus = context.getModBusGroup();
+    public SwordexMod() {
+        net.minecraftforge.eventbus.api.IEventBus bus =
+                FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
         BLOCKS.register(bus);
-        MENUS.register(bus);
-        TABS.register(bus);
-
+        CONTAINERS.register(bus);
         SwordAbilities.register();
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            ClientSetup.registerHudOverlay();
-        }
-        FMLClientSetupEvent.getBus(bus).addListener(ClientSetup::onSetup);
-        BuildCreativeModeTabContentsEvent.BUS.addListener(event -> {
-            // The dedicated Swordex tab is authoritative; no vanilla tabs are flooded.
-        });
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientSetup.register(bus));
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    public static ResourceLocation id(String path) {
+        return new ResourceLocation(MOD_ID, path);
     }
 }

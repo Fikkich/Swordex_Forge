@@ -1,0 +1,21 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:netherite_ingot"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_064"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " M ",
+                    " M ",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_065"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

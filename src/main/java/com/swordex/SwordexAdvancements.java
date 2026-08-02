@@ -1,17 +1,13 @@
 package com.swordex;
 
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.entity.player.ServerPlayerEntity;
 
-/** Awards the mastery criterion stored outside vanilla item predicates. */
 public final class SwordexAdvancements {
     private SwordexAdvancements() {}
-
-    public static void grant(ServerPlayer player, String id, String criterion) {
-        AdvancementHolder advancement = player.level().getServer().getAdvancements()
-                .get(SwordexMod.id(id));
-        if (advancement != null) {
-            player.getAdvancements().award(advancement, criterion);
-        }
+    public static void grant(ServerPlayerEntity player, String id, String criterion) {
+        Advancement advancement = player.getServer().getAdvancements()
+                .getAdvancement(SwordexMod.id(id));
+        if (advancement != null) player.getAdvancements().award(advancement, criterion);
     }
 }

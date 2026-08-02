@@ -1,10 +1,8 @@
 package com.swordex;
 
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.text.StringTextComponent;
 
 public final class SwordMastery {
     public static final int MAX_LEVEL = 10;
@@ -21,23 +19,16 @@ public final class SwordMastery {
 
         private final String russian;
         private final String english;
-
         Specialization(String russian, String english) {
             this.russian = russian;
             this.english = english;
         }
-
-        public String displayName() {
-            return SwordexLanguage.text(russian, english);
-        }
+        public String displayName() { return SwordexLanguage.text(russian, english); }
     }
 
     private SwordMastery() {}
 
-    public static int xp(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? 0 : data.copyTag().getIntOr(XP_KEY, 0);
-    }
+    public static int xp(ItemStack stack) { return stack.getOrCreateTag().getInt(XP_KEY); }
 
     public static int level(ItemStack stack) {
         int xp = xp(stack);
@@ -58,25 +49,23 @@ public final class SwordMastery {
         return (xp(stack) - start) / (float) (threshold(level + 1) - start);
     }
 
-    public static void addXp(ItemStack stack, int amount, ServerPlayer player) {
+    public static void addXp(ItemStack stack, int amount, ServerPlayerEntity player) {
         if (!(stack.getItem() instanceof SwordexSwordItem) || amount <= 0) return;
         int previous = level(stack);
-        int capped = Math.min(threshold(MAX_LEVEL), xp(stack) + amount);
-        CustomData.update(DataComponents.CUSTOM_DATA, stack,
-                tag -> tag.putInt(XP_KEY, capped));
+        stack.getOrCreateTag().putInt(XP_KEY,
+                Math.min(threshold(MAX_LEVEL), xp(stack) + amount));
         int current = level(stack);
         if (current > previous) {
-            player.displayClientMessage(Component.literal(SwordexLanguage.text(
+            player.displayClientMessage(new StringTextComponent(SwordexLanguage.text(
                     "Владение мечом повышено: ", "Sword mastery increased: ")
                     + current + "/" + MAX_LEVEL), true);
             if (current == 3 || current == 6 || current == 9) {
-                player.displayClientMessage(Component.literal(SwordexLanguage.text(
+                player.displayClientMessage(new StringTextComponent(SwordexLanguage.text(
                         "Открыт новый ранг специализации. Shift + ПКМ — выбрать ветвь.",
                         "A new specialization rank is unlocked. Shift + RMB to choose a path.")), false);
             }
-            if (current >= MAX_LEVEL) {
-                SwordexAdvancements.grant(player, "legendary_mastery", "mastery");
-            }
+            if (current >= MAX_LEVEL) SwordexAdvancements.grant(player,
+                    "legendary_mastery", "mastery");
         }
     }
 
@@ -99,8 +88,7 @@ public final class SwordMastery {
     }
 
     public static Specialization specialization(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        int value = data == null ? 0 : data.copyTag().getIntOr(SPECIALIZATION_KEY, 0);
+        int value = stack.getOrCreateTag().getInt(SPECIALIZATION_KEY);
         Specialization[] values = Specialization.values();
         return value >= 0 && value < values.length ? values[value] : Specialization.NONE;
     }
@@ -111,9 +99,9 @@ public final class SwordMastery {
         return level >= 9 ? 3 : level >= 6 ? 2 : level >= 3 ? 1 : 0;
     }
 
-    public static boolean cycleSpecialization(ItemStack stack, ServerPlayer player) {
+    public static boolean cycleSpecialization(ItemStack stack, ServerPlayerEntity player) {
         if (level(stack) < 3) {
-            player.displayClientMessage(Component.literal(SwordexLanguage.text(
+            player.displayClientMessage(new StringTextComponent(SwordexLanguage.text(
                     "Специализации открываются на 3 уровне владения.",
                     "Specializations unlock at mastery level 3.")), true);
             return false;
@@ -121,9 +109,8 @@ public final class SwordMastery {
         Specialization current = specialization(stack);
         Specialization[] values = Specialization.values();
         Specialization next = values[current.ordinal() % (values.length - 1) + 1];
-        CustomData.update(DataComponents.CUSTOM_DATA, stack,
-                tag -> tag.putInt(SPECIALIZATION_KEY, next.ordinal()));
-        player.displayClientMessage(Component.literal(SwordexLanguage.text(
+        stack.getOrCreateTag().putInt(SPECIALIZATION_KEY, next.ordinal());
+        player.displayClientMessage(new StringTextComponent(SwordexLanguage.text(
                 "Ветвь меча: ", "Sword path: ") + next.displayName()
                 + " " + specializationRank(stack) + "/3"), true);
         return true;

@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:conduit"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_053"
+                      },
+                "C":  {
+                          "item":  "minecraft:diamond_block"
+                      },
+                "A":  {
+                          "item":  "minecraft:totem_of_undying"
+                      },
+                "S":  {
+                          "item":  "minecraft:blaze_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " C ",
+                    "AMP",
+                    " MS"
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_054"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

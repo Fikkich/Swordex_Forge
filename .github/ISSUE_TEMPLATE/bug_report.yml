@@ -4,21 +4,15 @@ title: "[Bug]: "
 labels: [bug]
 body:
   - type: input
-    id: minecraft
+    id: version
     attributes:
       label: Minecraft and Forge version
-      placeholder: Minecraft 1.21.11, Forge 61.1.0
+      placeholder: Minecraft 1.16.5, Forge 36.2.42
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: What happened?
-      description: Include the steps needed to reproduce the problem.
     validations:
       required: true
-  - type: textarea
-    id: log
-    attributes:
-      label: Log or crash report
-      description: Attach the relevant latest.log or crash report.

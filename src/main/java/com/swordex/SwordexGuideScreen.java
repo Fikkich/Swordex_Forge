@@ -1,369 +1,60 @@
 package com.swordex;
 
-import java.util.Locale;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import org.jetbrains.annotations.Nullable;
+import com.mojang.blaze3d.matrix.MatrixStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.AbstractGui;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.button.Button;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.util.text.StringTextComponent;
 
 public final class SwordexGuideScreen extends Screen {
-    private static final int PANEL_W = 416;
-    private static final int PANEL_H = 262;
-    private final @Nullable Screen parent;
+    private static final int PANEL_W = 430;
+    private static final int PANEL_H = 242;
+    private final Screen parent;
     private int selected;
-    private int page;
-    private boolean forgeRecipe;
-    private String searchValue = "";
-    private int rarityFilter;
-    private int typeFilter;
-    private int sortMode;
-    private boolean favoritesOnly;
-    private EditBox search;
-    private final List<SwordexUi.ModernButton> entryButtons = new ArrayList<>();
+    private boolean showForge;
+    private Button pageButton;
+    private int flagY;
 
-    public SwordexGuideScreen(@Nullable Screen parent) {
-        super(Component.literal("Swordex"));
+    public SwordexGuideScreen(Screen parent) {
+        super(new StringTextComponent("Swordex"));
         this.parent = parent;
     }
 
     @Override
     protected void init() {
-        if (minecraft != null && minecraft.player != null) {
-            SwordexGuideData.observe(minecraft.player.getInventory());
-        }
-        rebuildButtons();
-    }
-
-    private void rebuildButtons() {
-        clearWidgets();
         int left = (width - PANEL_W) / 2;
         int top = (height - PANEL_H) / 2;
-        addRenderableWidget(SwordexUi.flag(left + 10, top + 9, false,
-                this::rebuildButtons));
-        addRenderableWidget(SwordexUi.flag(left + 54, top + 9, true,
-                this::rebuildButtons));
-        search = addRenderableWidget(new EditBox(font, left + 12, top + 43,
-                178, 18, Component.literal(SwordexLanguage.text(
-                        "Поиск", "Search"))));
-        search.setHint(Component.literal(SwordexLanguage.text(
-                "Название или способность…", "Name or ability…")));
-        search.setValue(searchValue);
-        search.setResponder(value -> {
-            searchValue = value;
-            page = 0;
-            refreshEntries();
-        });
-        addRenderableWidget(SwordexUi.secondary(left + 12, top + 64,
-                86, 18, rarityLabel(), () -> {
-                    rarityFilter = (rarityFilter + 1) % 7;
-                    page = 0;
-                    rebuildButtons();
+        addButton(new Button(left + 14, top + 14, 76, 20,
+                new StringTextComponent(SwordexLanguage.text("Кузня", "Forge")),
+                button -> showForge = !showForge));
+        addButton(new Button(left + 98, top + 14, 24, 20,
+                new StringTextComponent("<"), button -> { showForge = false; selected = (selected + 99) % 100; }));
+        pageButton = addButton(new Button(left + 125, top + 14, 96, 20,
+                pageText(), button -> {}));
+        addButton(new Button(left + 224, top + 14, 24, 20,
+                new StringTextComponent(">"), button -> { showForge = false; selected = (selected + 1) % 100; }));
+        flagY = top + 14;
+        addButton(new Button(left + PANEL_W - 104, flagY, 38, 20,
+                new StringTextComponent("RU"), button -> {
+                    SwordexLanguage.setEnglish(false);
                 }));
-        addRenderableWidget(SwordexUi.secondary(left + 102, top + 64,
-                88, 18, typeLabel(), () -> {
-                    typeFilter = (typeFilter + 1) % 6;
-                    page = 0;
-                    rebuildButtons();
+        addButton(new Button(left + PANEL_W - 62, flagY, 38, 20,
+                new StringTextComponent("US"), button -> {
+                    SwordexLanguage.setEnglish(true);
                 }));
-        addRenderableWidget(SwordexUi.secondary(left + 12, top + 85,
-                86, 18, sortLabel(), () -> {
-                    sortMode = (sortMode + 1) % 3;
-                    page = 0;
-                    rebuildButtons();
-                }));
-        addRenderableWidget(SwordexUi.accent(left + 102, top + 85,
-                88, 18, Component.literal(SwordexLanguage.text(
-                        favoritesOnly ? "★ Избранные" : "☆ Все мечи",
-                        favoritesOnly ? "★ Favorites" : "☆ All swords")),
-                () -> {
-                    favoritesOnly = !favoritesOnly;
-                    page = 0;
-                    rebuildButtons();
-                }, favoritesOnly ? SwordexUi.GOLD : SwordexUi.PURPLE));
-        addRenderableWidget(SwordexUi.secondary(left + 12, top + PANEL_H - 28,
-                28, 19, Component.literal("‹"), () -> {
-                    page = Math.max(0, page - 1);
-                    forgeRecipe = false;
-                    rebuildButtons();
-                }));
-        addRenderableWidget(SwordexUi.accent(left + 44, top + PANEL_H - 28,
-                114, 19, Component.literal(SwordexLanguage.text(
-                        "Крафт кузни", "Forge recipe")), () -> {
-                    forgeRecipe = true;
-                    rebuildButtons();
-                }, forgeRecipe ? SwordexUi.GOLD : SwordexUi.CYAN));
-        addRenderableWidget(SwordexUi.secondary(left + 162, top + PANEL_H - 28,
-                28, 19, Component.literal("›"), () -> {
-                    page = Math.min(maxPage(), page + 1);
-                    forgeRecipe = false;
-                    refreshEntries();
-                }));
-        addRenderableWidget(SwordexUi.purple(left + PANEL_W - 80,
-                top + PANEL_H - 28, 68, 19, Component.literal(
-                        SwordexLanguage.text("Готово", "Done")), this::onClose));
-
-        if (!forgeRecipe) {
-            addRenderableWidget(SwordexUi.accent(left + PANEL_W - 50,
-                    top + 47, 36, 18, Component.literal(
-                            SwordexGuideData.favorite(selected) ? "★" : "☆"),
-                    () -> {
-                        SwordexGuideData.toggleFavorite(selected);
-                        rebuildButtons();
-                    }, SwordexUi.GOLD));
-        }
-        entryButtons.clear();
-        for (int row = 0; row < 6; row++) {
-            final int listRow = row;
-            SwordexUi.ModernButton button = addRenderableWidget(
-                    SwordexUi.accent(left + 12, top + 108 + row * 18,
-                            178, 17, Component.empty(), () -> {
-                                List<Integer> entries = filtered();
-                                int offset = page * 6 + listRow;
-                                if (offset < entries.size()) {
-                                    selected = entries.get(offset);
-                                    forgeRecipe = false;
-                                    rebuildButtons();
-                                }
-                            }, SwordexUi.PURPLE));
-            entryButtons.add(button);
-        }
-        refreshEntries();
     }
 
-    private Component rarityLabel() {
-        String[] ru = {"Редкость: все", "Обычные", "Редкие", "Эпические",
-                "Легендарные", "Мифические", "Абсолютные"};
-        String[] en = {"Rarity: all", "Common", "Rare", "Epic",
-                "Legendary", "Mythic", "Absolute"};
-        return Component.literal((SwordexLanguage.isEnglish() ? en : ru)[rarityFilter]);
-    }
-
-    private Component typeLabel() {
-        String[] ru = {"Тип: все", "Урон", "Контроль", "Призыв", "Поддержка", "Стихии"};
-        String[] en = {"Type: all", "Damage", "Control", "Summon", "Support", "Elemental"};
-        return Component.literal((SwordexLanguage.isEnglish() ? en : ru)[typeFilter]);
-    }
-
-    private Component sortLabel() {
-        String[] ru = {"По номеру", "По урону", "По владению"};
-        String[] en = {"By number", "By damage", "By mastery"};
-        return Component.literal((SwordexLanguage.isEnglish() ? en : ru)[sortMode]);
-    }
-
-    private int abilityType(int index) {
-        if (java.util.Set.of(23,24,25,32,33,49,52,65,70,75,85,91,96,98,99)
-                .contains(index)) return 3;
-        if (java.util.Set.of(1,2,4,5,6,7,9,18,19,34,35,38,39,48,57,58,59,
-                66,67,69,77,78,79,86,87,91,92,96).contains(index)) return 4;
-        if (java.util.Set.of(3,8,13,14,17,26,29,31,36,37,43,44,45,54,55,56,
-                64,68,73,74,77,83,84,87,89,93,94).contains(index)) return 2;
-        if (java.util.Set.of(10,11,12,15,16,20,21,22,27,30,40,41,42,46,50,51,
-                53,61,62,63,71,72,76,80,81,82,88,90,95).contains(index)) return 5;
-        return 1;
-    }
-
-    private List<Integer> filtered() {
-        String query = searchValue.trim().toLowerCase(Locale.ROOT);
-        List<Integer> result = new ArrayList<>();
-        for (int index = 0; index < 100; index++) {
-            if (rarityFilter > 0
-                    && SwordRarity.of(index).ordinal() != rarityFilter - 1) continue;
-            if (typeFilter > 0 && abilityType(index) != typeFilter) continue;
-            if (favoritesOnly && !SwordexGuideData.favorite(index)) continue;
-            String haystack = (SwordDefinition.localizedName(index) + " "
-                    + SwordAbilityCatalog.name(index) + " "
-                    + SwordAbilityCatalog.description(index)).toLowerCase(Locale.ROOT);
-            if (!query.isEmpty() && !haystack.contains(query)) continue;
-            result.add(index);
-        }
-        Comparator<Integer> comparator = switch (sortMode) {
-            case 1 -> Comparator.comparingDouble(
-                    i -> -SwordexMod.DEFINITIONS.get(i).damage());
-            case 2 -> Comparator.<Integer>comparingInt(this::masteryFor)
-                    .reversed().thenComparingInt(i -> i);
-            default -> Comparator.naturalOrder();
-        };
-        result.sort(comparator);
-        return result;
-    }
-
-    private int masteryFor(int index) {
-        if (minecraft == null || minecraft.player == null) return 0;
-        for (int slot = 0; slot < minecraft.player.getInventory().getContainerSize(); slot++) {
-            ItemStack stack = minecraft.player.getInventory().getItem(slot);
-            if (stack.is(SwordexMod.SWORDS.get(index).get())) {
-                return SwordMastery.level(stack);
-            }
-        }
-        return 0;
-    }
-
-    private int maxPage() {
-        return Math.max(0, (filtered().size() - 1) / 6);
-    }
-
-    private void refreshEntries() {
-        List<Integer> entries = filtered();
-        page = Math.min(page, Math.max(0, (entries.size() - 1) / 6));
-        for (int row = 0; row < entryButtons.size(); row++) {
-            SwordexUi.ModernButton button = entryButtons.get(row);
-            int offset = page * 6 + row;
-            button.visible = offset < entries.size();
-            if (!button.visible) continue;
-            int index = entries.get(offset);
-            button.setAccent(SwordRarity.of(index).color());
-            String state = SwordexGuideData.discovered(index) ? "✓" : "?";
-            String favorite = SwordexGuideData.favorite(index) ? "★" : "";
-            String marker = !forgeRecipe && selected == index ? "◆" : state;
-            button.setMessage(Component.literal(marker + favorite + " "
-                    + String.format("%03d  %s", index + 1,
-                    SwordDefinition.localizedName(index))));
-        }
+    private StringTextComponent pageText() {
+        return new StringTextComponent("#" + String.format("%03d", selected + 1) + " / 100");
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY,
-            float partialTick) {
-        int left = (width - PANEL_W) / 2;
-        int top = (height - PANEL_H) / 2;
-        SwordexUi.backdrop(graphics, width, height);
-        SwordexUi.panel(graphics, left, top, PANEL_W, PANEL_H, title,
-                SwordexLanguage.text("100 клинков • способности • рецепты",
-                        "100 blades • abilities • recipes"));
-        SwordexUi.sectionTitle(graphics, left + 12, top + 31,
-                SwordexLanguage.text("КАТАЛОГ КЛИНКОВ", "BLADE CATALOG"),
-                SwordexUi.PURPLE);
-        SwordexUi.card(graphics, left + 200, top + 43, 204, 181,
-                forgeRecipe ? SwordexUi.GOLD : SwordexUi.CYAN);
-        graphics.drawString(font, Component.literal(SwordexLanguage.text(
-                        "Найдено: ", "Found: ") + filtered().size()
-                        + SwordexLanguage.text(" • стр. ", " • page ")
-                        + (page + 1) + "/" + (maxPage() + 1)),
-                left + 104, top + 34, SwordexUi.MUTED);
-
-        if (forgeRecipe) {
-            renderForgeRecipe(graphics, left, top);
-        } else {
-            renderSwordRecipe(graphics, left, top);
-        }
-        super.render(graphics, mouseX, mouseY, partialTick);
-    }
-
-    private void renderSwordRecipe(GuiGraphics graphics, int left, int top) {
-        SwordDefinition definition = SwordexMod.DEFINITIONS.get(selected);
-        SwordRarity rarity = SwordRarity.of(selected);
-        SwordexUi.card(graphics, left + 200, top + 43, 204, 181,
-                rarity.color());
-        int rightX = left + 212;
-        graphics.drawString(font, Component.literal("#"
-                        + String.format("%03d", selected + 1) + "  "
-                        + SwordDefinition.localizedName(selected)),
-                rightX, top + 51, definition.color());
-        graphics.drawString(font, Component.literal(SwordexLanguage.text(
-                        "Урон ", "Damage ")
-                        + String.format(Locale.ROOT, "%.1f", definition.damage())
-                        + SwordexLanguage.text("  •  Прочность ",
-                        "  •  Durability ") + definition.durability()
-                        + "  •  " + rarity.displayName()),
-                rightX, top + 65, 0xFFC3CDD5);
-        graphics.drawString(font, Component.literal(
-                        SwordAbilityCatalog.name(selected)),
-                rightX, top + 81, SwordexUi.CYAN);
-        drawWrapped(graphics, SwordAbilityCatalog.description(selected),
-                rightX, top + 94, 180, 0xFFAAB6C0);
-
-        int gridX = rightX + (definition.usesNineByNineForge() ? 0 : 45);
-        int gridY = top + 142;
-        int cell = definition.usesNineByNineForge() ? 9 : 18;
-        int dimension = definition.usesNineByNineForge() ? 9 : 3;
-        int cellOffset = definition.usesNineByNineForge() ? 0 : 3;
-        graphics.drawString(font, Component.literal(definition.usesNineByNineForge()
-                        ? SwordexLanguage.text("РЕЦЕПТ • ВЕЛИКАЯ КУЗНЯ 9×9",
-                        "RECIPE • GRAND FORGE 9×9")
-                        : SwordexLanguage.text("РЕЦЕПТ • ВЕРСТАК 3×3",
-                        "RECIPE • CRAFTING TABLE 3×3")),
-                rightX, top + 129, SwordexUi.MUTED);
-        drawRecipeGrid(graphics, definition, gridX, gridY, cell, dimension, cellOffset);
-        int arrowX = gridX + dimension * cell + 6;
-        int arrowY = gridY + dimension * cell / 2;
-        drawOutput(graphics, arrowX, arrowY,
-                new ItemStack(SwordexMod.SWORDS.get(selected).get()));
-    }
-
-    private void renderForgeRecipe(GuiGraphics graphics, int left, int top) {
-        int x = left + 212;
-        graphics.drawString(font, Component.literal(SwordexLanguage.text(
-                "ВЕЛИКАЯ КУЗНЯ 9×9", "GRAND FORGE 9×9")),
-                x, top + 51, SwordexUi.GOLD);
-        drawWrapped(graphics, SwordexLanguage.text(
-                "Отдельный верстак для мечей 071–100. Рецепт специально сделан доступным.",
-                "A dedicated table for swords 071–100. Its recipe is intentionally affordable."),
-                x, top + 67, 180, 0xFFAAB6C0);
-        graphics.drawString(font, Component.literal(SwordexLanguage.text(
-                "РЕЦЕПТ • ОБЫЧНЫЙ ВЕРСТАК", "RECIPE • CRAFTING TABLE")),
-                x, top + 104, SwordexUi.MUTED);
-        Item[][] recipe = {
-                {Items.COBBLESTONE, Items.COBBLESTONE, Items.COBBLESTONE},
-                {Items.COBBLESTONE, Items.CRAFTING_TABLE, Items.COBBLESTONE},
-                {Items.COBBLESTONE, Items.COBBLESTONE, Items.COBBLESTONE}
-        };
-        int gridX = x + 28;
-        int gridY = top + 119;
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                int cellX = gridX + col * 18;
-                int cellY = gridY + row * 18;
-                SwordexUi.slot(graphics, cellX, cellY, 18, false);
-                graphics.renderItem(new ItemStack(recipe[row][col]), cellX + 1, cellY + 1);
-            }
-        }
-        drawOutput(graphics, gridX + 61, gridY + 27,
-                new ItemStack(SwordexMod.GRAND_FORGE_ITEM.get()));
-    }
-
-    private void drawRecipeGrid(GuiGraphics graphics, SwordDefinition definition,
-            int gridX, int gridY, int cell, int dimension, int offset) {
-        for (int row = 0; row < dimension; row++) {
-            for (int col = 0; col < dimension; col++) {
-                int x = gridX + col * cell;
-                int y = gridY + row * cell;
-                SwordexUi.slot(graphics, x, y, cell, false);
-                Item ingredient = definition.ingredientAt(
-                        (row + offset) * 9 + col + offset);
-                if (ingredient != Items.AIR) {
-                    graphics.pose().pushMatrix();
-                    float scale = dimension == 9 ? 0.49F : 0.88F;
-                    graphics.pose().translate(x + 1, y + 1);
-                    graphics.pose().scale(scale, scale);
-                    graphics.renderItem(new ItemStack(ingredient), 0, 0);
-                    graphics.pose().popMatrix();
-                }
-            }
-        }
-    }
-
-    private void drawOutput(GuiGraphics graphics, int arrowX, int arrowY,
-            ItemStack output) {
-        graphics.drawString(font, Component.literal("→"), arrowX,
-                arrowY - 4, SwordexUi.PURPLE_BRIGHT);
-        SwordexUi.slot(graphics, arrowX + 14, arrowY - 10, 22, true);
-        graphics.renderItem(output, arrowX + 17, arrowY - 7);
-    }
-
-    private void drawWrapped(GuiGraphics graphics, String text, int x, int y,
-            int maxWidth, int color) {
-        int line = 0;
-        for (var part : font.split(Component.literal(text), maxWidth)) {
-            graphics.drawString(font, part, x, y + line++ * 10, color);
-            if (line == 3) break;
-        }
+    public void tick() {
+        if (pageButton != null) pageButton.setMessage(pageText());
     }
 
     @Override
@@ -372,7 +63,135 @@ public final class SwordexGuideScreen extends Screen {
     }
 
     @Override
-    public boolean isPauseScreen() {
-        return false;
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == 78 || keyCode == 256) {
+            onClose();
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
+
+    @Override
+    public void render(MatrixStack matrices, int mouseX, int mouseY, float partialTicks) {
+        renderBackground(matrices);
+        int left = (width - PANEL_W) / 2;
+        int top = (height - PANEL_H) / 2;
+        AbstractGui.fill(matrices, left, top, left + PANEL_W, top + PANEL_H, 0xF0181420);
+        AbstractGui.fill(matrices, left, top, left + 4, top + PANEL_H, 0xFF9D59FF);
+        AbstractGui.fill(matrices, left + 8, top + 43, left + PANEL_W - 8, top + 44, 0xFF4D3B62);
+        drawFlags(matrices, left + PANEL_W - 104, flagY);
+
+        if (showForge) renderForgeRecipe(matrices, left, top, mouseX, mouseY);
+        else renderSwordRecipe(matrices, left, top, mouseX, mouseY);
+        super.render(matrices, mouseX, mouseY, partialTicks);
+    }
+
+    private void renderSwordRecipe(MatrixStack matrices, int left, int top,
+            int mouseX, int mouseY) {
+        SwordDefinition definition = SwordexMod.DEFINITIONS.get(selected);
+        SwordRarity rarity = SwordRarity.of(selected);
+        font.draw(matrices, SwordDefinition.localizedName(selected), left + 16, top + 52,
+                rarity.color() & 0xFFFFFF);
+        font.draw(matrices, SwordexLanguage.text("Урон: ", "Damage: ")
+                + String.format(java.util.Locale.ROOT, "%.1f", definition.damage()),
+                left + 16, top + 66, 0xFFFF8B8B);
+        font.draw(matrices, SwordAbilityCatalog.name(selected), left + 16, top + 82, 0xFF70D8FF);
+        drawWrapped(matrices, SwordAbilityCatalog.description(selected),
+                left + 16, top + 96, 194, 0xFFCBC3D4);
+
+        int size = definition.usesNineByNineForge() ? 18 : 20;
+        int grid = definition.usesNineByNineForge() ? 9 : 3;
+        int gx = left + 226;
+        int gy = top + 54;
+        drawGrid(matrices, definition, gx, gy, size, grid, mouseX, mouseY);
+        int outX = gx + grid * size + 25;
+        int outY = gy + grid * size / 2 - 9;
+        font.draw(matrices, "→", outX - 15, outY + 5, 0xFFFFFFFF);
+        drawSlot(matrices, outX, outY, 20);
+        ItemStack output = new ItemStack(SwordexMod.SWORDS.get(selected).get());
+        minecraft.getItemRenderer().renderAndDecorateItem(output, outX + 2, outY + 2);
+        if (inside(mouseX, mouseY, outX, outY, 20)) renderTooltip(matrices, output, mouseX, mouseY);
+    }
+
+    private void renderForgeRecipe(MatrixStack matrices, int left, int top,
+            int mouseX, int mouseY) {
+        font.draw(matrices, SwordexLanguage.text("Крафт Великой кузни 9×9",
+                "Swordex Grand Forge recipe"), left + 16, top + 54, 0xFFC78BFF);
+        drawWrapped(matrices, SwordexLanguage.text(
+                "Лёгкий рецепт: обычный верстак и восемь блоков булыжника.",
+                "Easy recipe: one crafting table and eight cobblestone blocks."),
+                left + 16, top + 72, 180, 0xFFCBC3D4);
+        int gx = left + 216;
+        int gy = top + 72;
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                int x = gx + col * 24;
+                int y = gy + row * 24;
+                drawSlot(matrices, x, y, 22);
+                ItemStack stack = new ItemStack(row == 1 && col == 1
+                        ? Items.CRAFTING_TABLE : Items.COBBLESTONE);
+                minecraft.getItemRenderer().renderAndDecorateItem(stack, x + 3, y + 3);
+                if (inside(mouseX, mouseY, x, y, 22)) renderTooltip(matrices, stack, mouseX, mouseY);
+            }
+        }
+        int outX = gx + 105;
+        int outY = gy + 25;
+        font.draw(matrices, "→", outX - 18, outY + 5, 0xFFFFFFFF);
+        drawSlot(matrices, outX, outY, 22);
+        ItemStack output = new ItemStack(SwordexMod.GRAND_FORGE_ITEM.get());
+        minecraft.getItemRenderer().renderAndDecorateItem(output, outX + 3, outY + 3);
+        if (inside(mouseX, mouseY, outX, outY, 22)) renderTooltip(matrices, output, mouseX, mouseY);
+    }
+
+    private void drawGrid(MatrixStack matrices, SwordDefinition definition,
+            int gx, int gy, int size, int grid, int mouseX, int mouseY) {
+        int offset = grid == 9 ? 0 : 3;
+        for (int row = 0; row < grid; row++) {
+            for (int col = 0; col < grid; col++) {
+                int x = gx + col * size;
+                int y = gy + row * size;
+                drawSlot(matrices, x, y, size - 1);
+                int cell = (row + offset) * 9 + col + offset;
+                Item item = definition.ingredientAt(cell);
+                if (item != Items.AIR) {
+                    ItemStack stack = new ItemStack(item);
+                    minecraft.getItemRenderer().renderAndDecorateItem(stack, x + 1, y + 1);
+                    if (inside(mouseX, mouseY, x, y, size - 1)) renderTooltip(matrices, stack, mouseX, mouseY);
+                }
+            }
+        }
+    }
+
+    private void drawSlot(MatrixStack matrices, int x, int y, int size) {
+        AbstractGui.fill(matrices, x, y, x + size, y + size, 0xFF6A587A);
+        AbstractGui.fill(matrices, x + 1, y + 1, x + size - 1, y + size - 1, 0xFF292231);
+    }
+
+    private void drawFlags(MatrixStack matrices, int x, int y) {
+        int ruX = x + 3;
+        AbstractGui.fill(matrices, ruX, y + 4, ruX + 13, y + 8, 0xFFFFFFFF);
+        AbstractGui.fill(matrices, ruX, y + 8, ruX + 13, y + 12, 0xFF2155C8);
+        AbstractGui.fill(matrices, ruX, y + 12, ruX + 13, y + 16, 0xFFD83232);
+        int usX = x + 45;
+        for (int i = 0; i < 6; i++) AbstractGui.fill(matrices, usX, y + 4 + i * 2,
+                usX + 13, y + 6 + i * 2, (i & 1) == 0 ? 0xFFC83232 : 0xFFFFFFFF);
+        AbstractGui.fill(matrices, usX, y + 4, usX + 6, y + 10, 0xFF244A9A);
+    }
+
+    private void drawWrapped(MatrixStack matrices, String text, int x, int y,
+            int maxWidth, int color) {
+        int line = 0;
+        for (net.minecraft.util.IReorderingProcessor part : font.split(
+                new StringTextComponent(text), maxWidth)) {
+            font.draw(matrices, part, x, y + line * 10, color);
+            if (++line >= 8) break;
+        }
+    }
+
+    private static boolean inside(int mouseX, int mouseY, int x, int y, int size) {
+        return mouseX >= x && mouseX < x + size && mouseY >= y && mouseY < y + size;
+    }
+
+    @Override
+    public boolean isPauseScreen() { return false; }
 }

@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:sea_lantern"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_052"
+                      },
+                "C":  {
+                          "item":  "minecraft:conduit"
+                      },
+                "A":  {
+                          "item":  "minecraft:heart_of_the_sea"
+                      },
+                "S":  {
+                          "item":  "minecraft:blaze_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "M A",
+                    "CPM",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_053"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

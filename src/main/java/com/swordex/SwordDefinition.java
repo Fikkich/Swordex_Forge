@@ -1,38 +1,10 @@
 package com.swordex;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.Items;
 
-/**
- * Immutable, shared description of a Swordex progression entry.  Both the
- * crafting UI and the guide use this class, so displayed recipes can never
- * drift away from the recipes accepted by the forge.
- */
-public record SwordDefinition(
-        int index,
-        String id,
-        String name,
-        float damage,
-        int durability,
-        int color,
-        float visualScale,
-        String abilityName,
-        String abilityDescription
-) {
-    private static final String[] NAMES = {
-            "Искра", "Росток", "Кремень", "Роса", "Шёпот", "Медь", "Туман", "Клык", "Уголь", "Заря",
-            "Бриз", "Янтарь", "Мох", "Прилив", "Страж", "Пепел", "Руна", "Гранит", "Оса", "Полдень",
-            "Иней", "Гроза", "Фантом", "Терний", "Кобальт", "Мираж", "Риф", "Оникс", "Грифон", "Закат",
-            "Комета", "Вихрь", "Гидра", "Титан", "Вулкан", "Левиафан", "Затмение", "Оракул", "Бездна", "Сверхнова",
-            "Сапфир", "Рубин", "Изумруд", "Аметист", "Топаз", "Опал", "Лунник", "Солнечник", "Звездник", "Космит",
-            "Некромант", "Паладин", "Берсерк", "Хрономант", "Штормовик", "Пустотник", "Серафим", "Драконит", "Феникс", "Астрал",
-            "Квант", "Сингулярность", "Парадокс", "Эфир", "Энтропия", "Горизонт", "Нексус", "Абсолют", "Архонт", "Вечность",
-            "Кузнец Миров", "Пожиратель Бурь", "Хранитель Времени", "Сердце Дракона", "Глас Бездны",
-            "Крыло Серафима", "Корона Титана", "Око Космоса", "Печать Судьбы", "Ключ Реальности",
-            "Альфа", "Омега", "Бесконечность", "Немезида", "Апокалипсис", "Генезис", "Трансцендент", "Империум", "Доминион", "Катаклизм",
-            "Создатель", "Разрушитель", "Арбитр", "Мировая Ось", "Последний Рассвет", "Первозданный", "Небесный Закон",
-            "Сердце Вселенной", "Меч Ста Миров", "Swordex"
-    };
+/** Shared progression entry used by crafting, the 9x9 forge and Swordex Guide. */
+public final class SwordDefinition {
     private static final String[] NAMES_EN = {
             "Spark", "Sprout", "Flint", "Dew", "Whisper", "Copper", "Mist", "Fang", "Coal", "Dawn",
             "Breeze", "Amber", "Moss", "Tide", "Guardian", "Ash", "Rune", "Granite", "Wasp", "Noon",
@@ -47,58 +19,87 @@ public record SwordDefinition(
             "Creator", "Destroyer", "Arbiter", "World Axis", "Last Dawn", "Primordial", "Celestial Law",
             "Heart of the Universe", "Sword of a Hundred Worlds", "Swordex"
     };
-    private static final String[] ELEMENTS = {
-            "Свет", "Пламя", "Мороз", "Яд", "Гром", "Ветер", "Жизнь", "Пустота", "Время", "Космос"
+
+    private static final String[][] STANDARD_PATTERNS = {
+            {" M ", " M ", " P "}, {" AC", " MP", " S "}, {"MCA", " P ", " S "},
+            {" A ", "MCM", " P "}, {"M A", "CPM", " S "}, {" C ", "AMP", " MS"},
+            {"MCM", "A A", " P "}, {" AM", "MCP", "S  "}, {"CAC", " M ", " P "},
+            {"M M", "ACA", " P "}, {"CMA", " AP", " S "}, {"AMC", "MP ", "S  "},
+            {"ACA", "MPM", " S "}, {"MCM", "APA", " S "}, {"C A", "MPM", " S "},
+            {"MAC", "CP ", " S "}
     };
-    private static final String[] TECHNIQUES = {
-            "Метка", "Рывок", "Щит", "Отдача", "Эхо", "Цепь", "Разлом", "Обмен", "Приговор", "Возрождение"
+
+    private static final Item[][] TIER_INGREDIENTS = {
+            {Items.OAK_PLANKS, Items.COBBLESTONE, Items.FLINT, Items.IRON_NUGGET, Items.CHARCOAL, Items.LEATHER, Items.STRING, Items.CLAY_BALL},
+            {Items.IRON_INGOT, Items.GOLD_NUGGET, Items.REDSTONE, Items.LAPIS_LAZULI, Items.QUARTZ, Items.HONEYCOMB, Items.SLIME_BALL, Items.INK_SAC},
+            {Items.GOLD_INGOT, Items.QUARTZ, Items.PRISMARINE_SHARD, Items.PRISMARINE_CRYSTALS, Items.MAGMA_CREAM, Items.GLOWSTONE_DUST, Items.NAUTILUS_SHELL, Items.PHANTOM_MEMBRANE},
+            {Items.DIAMOND, Items.EMERALD, Items.ENDER_PEARL, Items.BLAZE_POWDER, Items.FIRE_CHARGE, Items.EXPERIENCE_BOTTLE, Items.RABBIT_FOOT, Items.GHAST_TEAR},
+            {Items.OBSIDIAN, Items.CRYING_OBSIDIAN, Items.ENDER_EYE, Items.BLAZE_ROD, Items.SHULKER_SHELL, Items.DRAGON_BREATH, Items.SOUL_SAND, Items.ENDER_PEARL},
+            {Items.DIAMOND_BLOCK, Items.EMERALD_BLOCK, Items.GOLD_BLOCK, Items.LAPIS_BLOCK, Items.SEA_LANTERN, Items.CONDUIT, Items.TOTEM_OF_UNDYING, Items.HEART_OF_THE_SEA},
+            {Items.NETHERITE_INGOT, Items.ANCIENT_DEBRIS, Items.NETHER_STAR, Items.END_CRYSTAL, Items.NETHERITE_BLOCK, Items.COMPASS, Items.ENCHANTED_GOLDEN_APPLE, Items.DRAGON_HEAD}
     };
+
+    private static final Item[] ADVANCED_INGREDIENTS = {
+            Items.NETHERITE_INGOT, Items.NETHERITE_BLOCK, Items.DIAMOND_BLOCK, Items.EMERALD_BLOCK,
+            Items.GOLD_BLOCK, Items.LAPIS_BLOCK, Items.ANCIENT_DEBRIS, Items.ENDER_PEARL,
+            Items.NETHER_STAR, Items.END_CRYSTAL, Items.HEART_OF_THE_SEA, Items.CONDUIT,
+            Items.DRAGON_BREATH, Items.DRAGON_HEAD, Items.SHULKER_SHELL, Items.ENDER_EYE,
+            Items.CRYING_OBSIDIAN, Items.RESPAWN_ANCHOR, Items.BEACON, Items.TOTEM_OF_UNDYING,
+            Items.NETHERITE_BLOCK, Items.COMPASS, Items.BLAZE_ROD, Items.FIRE_CHARGE,
+            Items.OBSIDIAN, Items.SOUL_SAND, Items.ENCHANTED_GOLDEN_APPLE, Items.GHAST_TEAR,
+            Items.PHANTOM_MEMBRANE, Items.NAUTILUS_SHELL, Items.PRISMARINE_CRYSTALS, Items.BLAZE_ROD
+    };
+
+    private final int index;
+    private final String id;
+    private final String name;
+    private final float damage;
+    private final int durability;
+    private final int color;
+    private final float visualScale;
+    private final String abilityName;
+    private final String abilityDescription;
+
+    public SwordDefinition(int index, String id, String name, float damage, int durability,
+            int color, float visualScale, String abilityName, String abilityDescription) {
+        this.index = index;
+        this.id = id;
+        this.name = name;
+        this.damage = damage;
+        this.durability = durability;
+        this.color = color;
+        this.visualScale = visualScale;
+        this.abilityName = abilityName;
+        this.abilityDescription = abilityDescription;
+    }
+
+    public int index() { return index; }
+    public String id() { return id; }
+    public String name() { return name; }
+    public float damage() { return damage; }
+    public int durability() { return durability; }
+    public int color() { return color; }
+    public float visualScale() { return visualScale; }
+    public String abilityName() { return abilityName; }
+    public String abilityDescription() { return abilityDescription; }
 
     public static SwordDefinition create(int index) {
         int tier = index + 1;
-        // 1.0 attack damage at the beginning; the curve becomes deliberately
-        // steeper after the 9x9 forge is introduced.
-        float damage = index < 70
-                ? 1.0F + index * 0.72F
-                : 52.0F + (index - 69) * (index - 69) * 0.115F;
+        float damage = index < 70 ? 1.0F + index * 0.72F : 52.0F + (index - 69) * (index - 69) * 0.115F;
         int hue = (index * 137) % 360;
         int rgb = java.awt.Color.HSBtoRGB(hue / 360.0F, 0.68F, 0.96F) & 0xFFFFFF;
-        String ability = SwordAbilityCatalog.name(index);
-        String desc = SwordAbilityCatalog.description(index);
-        return new SwordDefinition(index, String.format("sword_%03d", tier), NAMES[index],
-                damage, 96 + tier * 37, rgb, 0.72F + index * 0.005F,
-                ability, desc);
+        return new SwordDefinition(index, String.format("sword_%03d", tier), NAMES_EN[index], damage,
+                96 + tier * 37, rgb, 0.72F + index * 0.005F,
+                SwordAbilityCatalog.name(index), SwordAbilityCatalog.description(index));
     }
 
     public static String localizedName(int index) {
-        return SwordexLanguage.isEnglish() ? NAMES_EN[index] : NAMES[index];
+        if (SwordexLanguage.isEnglish()) return NAMES_EN[index];
+        return "Клинок " + String.format("%03d", index + 1) + " — " + SwordAbilityCatalog.name(index);
     }
 
-    private static String describe(int index) {
-        String[] element = {
-                "подсвечивает цель", "поджигает цель", "замораживает цель", "отравляет цель",
-                "призывает разряд", "подбрасывает цель", "лечит владельца", "ослабляет цель",
-                "замедляет время цели", "поражает ближайших врагов"
-        };
-        String[] technique = {
-                "и помечает её для следующего удара", "и ускоряет владельца", "и создаёт поглощение",
-                "и усиливает отбрасывание", "и повторяет часть урона", "и передаёт эффект соседям",
-                "и пробивает защиту", "и крадёт здоровье", "и добивает ослабленных врагов",
-                "и спасает владельца от смертельного удара"
-        };
-        int seconds = 2 + index / 12;
-        return Character.toUpperCase(element[index / 10].charAt(0)) + element[index / 10].substring(1)
-                + " на " + seconds + " сек. " + technique[index % 10] + ".";
-    }
+    public boolean usesNineByNineForge() { return index >= 70; }
 
-    public boolean usesNineByNineForge() {
-        return index >= 70;
-    }
-
-    /**
-     * Ingredient at a recipe cell. Standard recipes use the central 3x3
-     * subset; advanced recipes fill an increasingly large part of the 9x9.
-     */
     public Item ingredientAt(int cell) {
         int row = cell / 9;
         int col = cell % 9;
@@ -106,15 +107,15 @@ public record SwordDefinition(
             int localRow = row - 3;
             int localCol = col - 3;
             if (localRow < 0 || localRow > 2 || localCol < 0 || localCol > 2) return Items.AIR;
-            String[] pattern = standardPattern();
-            return switch (pattern[localRow].charAt(localCol)) {
-                case 'M' -> material();
-                case 'C' -> catalyst();
-                case 'A' -> accent();
-                case 'P' -> index == 0 ? Items.STICK : SwordexMod.SWORDS.get(index - 1).get();
-                case 'S' -> grip();
-                default -> Items.AIR;
-            };
+            char symbol = standardPattern()[localRow].charAt(localCol);
+            switch (symbol) {
+                case 'M': return material();
+                case 'C': return catalyst();
+                case 'A': return accent();
+                case 'P': return index == 0 ? Items.STICK : SwordexMod.SWORDS.get(index - 1).get();
+                case 'S': return grip();
+                default: return Items.AIR;
+            }
         }
 
         int radius = 2 + Math.min(2, (index - 70) / 10);
@@ -124,132 +125,44 @@ public record SwordDefinition(
         int dr = Math.abs(row - 4);
         int dc = Math.abs(col - 4);
         int distance = dr + dc;
-        boolean filled = switch (index % 6) {
-            case 0 -> distance <= radius;                                      // diamond
-            case 1 -> dr <= radius && dc <= radius && (dr == dc || dr + dc <= 1); // crossed blades
-            case 2 -> Math.max(dr, dc) == radius || distance <= 1;             // ritual ring
-            case 3 -> (dr == 0 || dc == 0) && distance <= radius + 1;          // radiant cross
-            case 4 -> dr <= radius && dc <= radius && ((row + col) & 1) == 0;  // checker rune
-            default -> distance <= radius + 1 && (row * 3 + col + index) % 3 != 0; // arcane field
-        };
-        if (filled) {
-            return advancedIngredient(index * 13 + row * 7 + col * 11);
+        boolean filled;
+        switch (index % 6) {
+            case 0: filled = distance <= radius; break;
+            case 1: filled = dr <= radius && dc <= radius && (dr == dc || dr + dc <= 1); break;
+            case 2: filled = Math.max(dr, dc) == radius || distance <= 1; break;
+            case 3: filled = (dr == 0 || dc == 0) && distance <= radius + 1; break;
+            case 4: filled = dr <= radius && dc <= radius && ((row + col) & 1) == 0; break;
+            default: filled = distance <= radius + 1 && (row * 3 + col + index) % 3 != 0; break;
         }
-        return Items.AIR;
+        return filled ? advancedIngredient(index * 13 + row * 7 + col * 11) : Items.AIR;
     }
 
     public String[] standardPattern() {
-        if (index == 0) return new String[]{" M ", " M ", " P "};
-        return switch (index % 16) {
-            case 0 -> new String[]{" M ", " M ", " P "};
-            case 1 -> new String[]{" AC", " MP", " S "};
-            case 2 -> new String[]{"MCA", " P ", " S "};
-            case 3 -> new String[]{" A ", "MCM", " P "};
-            case 4 -> new String[]{"M A", "CPM", " S "};
-            case 5 -> new String[]{" C ", "AMP", " MS"};
-            case 6 -> new String[]{"MCM", "A A", " P "};
-            case 7 -> new String[]{" AM", "MCP", "S  "};
-            case 8 -> new String[]{"CAC", " M ", " P "};
-            case 9 -> new String[]{"M M", "ACA", " P "};
-            case 10 -> new String[]{"CMA", " AP", " S "};
-            case 11 -> new String[]{"AMC", "MP ", "S  "};
-            case 12 -> new String[]{"ACA", "MPM", " S "};
-            case 13 -> new String[]{"MCM", "APA", " S "};
-            case 14 -> new String[]{"C A", "MPM", " S "};
-            default -> new String[]{"MAC", "CP ", " S "};
-        };
+        if (index == 0) return STANDARD_PATTERNS[0];
+        return STANDARD_PATTERNS[index % STANDARD_PATTERNS.length];
     }
 
-    public Item catalyst() {
-        return tierIngredient(Math.min(6, index / 10), index * 3 + 1);
-    }
-
-    public Item accent() {
-        return tierIngredient(Math.min(6, index / 10), index * 7 + 3);
-    }
-
-    public Item material() {
-        return tierIngredient(Math.min(6, index / 10), index);
-    }
+    public Item catalyst() { return tierIngredient(Math.min(6, index / 10), index * 3 + 1); }
+    public Item accent() { return tierIngredient(Math.min(6, index / 10), index * 7 + 3); }
+    public Item material() { return tierIngredient(Math.min(6, index / 10), index); }
 
     public Item grip() {
-        return switch (Math.min(6, index / 10)) {
-            case 0 -> Items.STICK;
-            case 1 -> Items.BAMBOO;
-            case 2 -> Items.BONE;
-            case 3 -> Items.IRON_INGOT;
-            case 4 -> Items.BLAZE_ROD;
-            case 5 -> Items.BREEZE_ROD;
-            default -> Items.END_ROD;
-        };
+        switch (Math.min(6, index / 10)) {
+            case 0: return Items.STICK;
+            case 1: return Items.BAMBOO;
+            case 2: return Items.BONE;
+            case 3: return Items.IRON_INGOT;
+            case 4:
+            case 5: return Items.BLAZE_ROD;
+            default: return Items.END_ROD;
+        }
     }
 
     private static Item tierIngredient(int tier, int seed) {
-        int variant = Math.floorMod(seed, 8);
-        return switch (tier) {
-            case 0 -> switch (variant) {
-                case 0 -> Items.OAK_PLANKS; case 1 -> Items.COBBLESTONE;
-                case 2 -> Items.FLINT; case 3 -> Items.COPPER_INGOT;
-                case 4 -> Items.CHARCOAL; case 5 -> Items.LEATHER;
-                case 6 -> Items.STRING; default -> Items.CLAY_BALL;
-            };
-            case 1 -> switch (variant) {
-                case 0 -> Items.IRON_INGOT; case 1 -> Items.GOLD_NUGGET;
-                case 2 -> Items.REDSTONE; case 3 -> Items.LAPIS_LAZULI;
-                case 4 -> Items.QUARTZ; case 5 -> Items.HONEYCOMB;
-                case 6 -> Items.SLIME_BALL; default -> Items.GLOW_INK_SAC;
-            };
-            case 2 -> switch (variant) {
-                case 0 -> Items.GOLD_INGOT; case 1 -> Items.AMETHYST_SHARD;
-                case 2 -> Items.PRISMARINE_SHARD; case 3 -> Items.PRISMARINE_CRYSTALS;
-                case 4 -> Items.MAGMA_CREAM; case 5 -> Items.GLOWSTONE_DUST;
-                case 6 -> Items.NAUTILUS_SHELL; default -> Items.PHANTOM_MEMBRANE;
-            };
-            case 3 -> switch (variant) {
-                case 0 -> Items.DIAMOND; case 1 -> Items.EMERALD;
-                case 2 -> Items.ENDER_PEARL; case 3 -> Items.BLAZE_POWDER;
-                case 4 -> Items.FIRE_CHARGE; case 5 -> Items.EXPERIENCE_BOTTLE;
-                case 6 -> Items.RABBIT_FOOT; default -> Items.GHAST_TEAR;
-            };
-            case 4 -> switch (variant) {
-                case 0 -> Items.OBSIDIAN; case 1 -> Items.CRYING_OBSIDIAN;
-                case 2 -> Items.ENDER_EYE; case 3 -> Items.BLAZE_ROD;
-                case 4 -> Items.SHULKER_SHELL; case 5 -> Items.DRAGON_BREATH;
-                case 6 -> Items.SCULK_CATALYST; default -> Items.ECHO_SHARD;
-            };
-            case 5 -> switch (variant) {
-                case 0 -> Items.DIAMOND_BLOCK; case 1 -> Items.EMERALD_BLOCK;
-                case 2 -> Items.GOLD_BLOCK; case 3 -> Items.AMETHYST_BLOCK;
-                case 4 -> Items.SEA_LANTERN; case 5 -> Items.CONDUIT;
-                case 6 -> Items.TOTEM_OF_UNDYING; default -> Items.HEART_OF_THE_SEA;
-            };
-            default -> switch (variant) {
-                case 0 -> Items.NETHERITE_INGOT; case 1 -> Items.ANCIENT_DEBRIS;
-                case 2 -> Items.NETHER_STAR; case 3 -> Items.END_CRYSTAL;
-                case 4 -> Items.HEAVY_CORE; case 5 -> Items.OMINOUS_TRIAL_KEY;
-                case 6 -> Items.ENCHANTED_GOLDEN_APPLE; default -> Items.DRAGON_HEAD;
-            };
-        };
+        return TIER_INGREDIENTS[tier][Math.floorMod(seed, 8)];
     }
 
     private static Item advancedIngredient(int seed) {
-        return switch (Math.floorMod(seed, 32)) {
-            case 0 -> Items.NETHERITE_INGOT; case 1 -> Items.NETHERITE_BLOCK;
-            case 2 -> Items.DIAMOND_BLOCK; case 3 -> Items.EMERALD_BLOCK;
-            case 4 -> Items.GOLD_BLOCK; case 5 -> Items.AMETHYST_BLOCK;
-            case 6 -> Items.ANCIENT_DEBRIS; case 7 -> Items.ECHO_SHARD;
-            case 8 -> Items.NETHER_STAR; case 9 -> Items.END_CRYSTAL;
-            case 10 -> Items.HEART_OF_THE_SEA; case 11 -> Items.CONDUIT;
-            case 12 -> Items.DRAGON_BREATH; case 13 -> Items.DRAGON_HEAD;
-            case 14 -> Items.SHULKER_SHELL; case 15 -> Items.ENDER_EYE;
-            case 16 -> Items.CRYING_OBSIDIAN; case 17 -> Items.RESPAWN_ANCHOR;
-            case 18 -> Items.BEACON; case 19 -> Items.TOTEM_OF_UNDYING;
-            case 20 -> Items.HEAVY_CORE; case 21 -> Items.OMINOUS_TRIAL_KEY;
-            case 22 -> Items.BREEZE_ROD; case 23 -> Items.WIND_CHARGE;
-            case 24 -> Items.SCULK_CATALYST; case 25 -> Items.SCULK_SHRIEKER;
-            case 26 -> Items.ENCHANTED_GOLDEN_APPLE; case 27 -> Items.GHAST_TEAR;
-            case 28 -> Items.PHANTOM_MEMBRANE; case 29 -> Items.NAUTILUS_SHELL;
-            case 30 -> Items.PRISMARINE_CRYSTALS; default -> Items.BLAZE_ROD;
-        };
+        return ADVANCED_INGREDIENTS[Math.floorMod(seed, ADVANCED_INGREDIENTS.length)];
     }
 }

@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:quartz"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_012"
+                      },
+                "C":  {
+                          "item":  "minecraft:honeycomb"
+                      },
+                "A":  {
+                          "item":  "minecraft:ink_sac"
+                      },
+                "S":  {
+                          "item":  "minecraft:bamboo"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "ACA",
+                    "MPM",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_013"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

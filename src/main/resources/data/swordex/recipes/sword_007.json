@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:string"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_006"
+                      },
+                "C":  {
+                          "item":  "minecraft:iron_nugget"
+                      },
+                "A":  {
+                          "item":  "minecraft:leather"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MCM",
+                    "A A",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_007"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

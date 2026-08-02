@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:slime_ball"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_014"
+                      },
+                "C":  {
+                          "item":  "minecraft:lapis_lazuli"
+                      },
+                "A":  {
+                          "item":  "minecraft:honeycomb"
+                      },
+                "S":  {
+                          "item":  "minecraft:bamboo"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "C A",
+                    "MPM",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_015"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:honeycomb"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_013"
+                      },
+                "C":  {
+                          "item":  "minecraft:iron_ingot"
+                      },
+                "A":  {
+                          "item":  "minecraft:slime_ball"
+                      },
+                "S":  {
+                          "item":  "minecraft:bamboo"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MCM",
+                    "APA",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_014"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

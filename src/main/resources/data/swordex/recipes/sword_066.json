@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:ancient_debris"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_065"
+                      },
+                "C":  {
+                          "item":  "minecraft:netherite_block"
+                      },
+                "A":  {
+                          "item":  "minecraft:nether_star"
+                      },
+                "S":  {
+                          "item":  "minecraft:end_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " AC",
+                    " MP",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_066"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

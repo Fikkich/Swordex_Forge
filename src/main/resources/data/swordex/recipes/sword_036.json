@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:blaze_powder"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_035"
+                      },
+                "C":  {
+                          "item":  "minecraft:ender_pearl"
+                      },
+                "A":  {
+                          "item":  "minecraft:diamond"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " A ",
+                    "MCM",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_036"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

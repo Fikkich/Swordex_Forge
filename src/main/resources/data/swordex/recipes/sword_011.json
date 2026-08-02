@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:redstone"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_010"
+                      },
+                "C":  {
+                          "item":  "minecraft:ink_sac"
+                      },
+                "A":  {
+                          "item":  "minecraft:gold_nugget"
+                      },
+                "S":  {
+                          "item":  "minecraft:bamboo"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "CMA",
+                    " AP",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_011"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

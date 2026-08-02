@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:gold_ingot"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_024"
+                      },
+                "C":  {
+                          "item":  "minecraft:quartz"
+                      },
+                "A":  {
+                          "item":  "minecraft:prismarine_crystals"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "CAC",
+                    " M ",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_025"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

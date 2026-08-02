@@ -16,7 +16,7 @@ public final class SwordexLanguage {
         configFile = gameDirectory.resolve("config").resolve("swordex-language.txt");
         try {
             english = Files.exists(configFile)
-                    && Files.readString(configFile, StandardCharsets.UTF_8).trim().equals("en");
+                    && new String(Files.readAllBytes(configFile), StandardCharsets.UTF_8).trim().equals("en");
         } catch (IOException ignored) {
             english = false;
         }
@@ -27,7 +27,7 @@ public final class SwordexLanguage {
         if (configFile == null) return;
         try {
             Files.createDirectories(configFile.getParent());
-            Files.writeString(configFile, english ? "en" : "ru", StandardCharsets.UTF_8);
+            Files.write(configFile, (english ? "en" : "ru").getBytes(StandardCharsets.UTF_8));
         } catch (IOException ignored) {
         }
     }

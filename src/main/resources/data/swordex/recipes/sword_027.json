@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:prismarine_shard"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_026"
+                      },
+                "C":  {
+                          "item":  "minecraft:phantom_membrane"
+                      },
+                "A":  {
+                          "item":  "minecraft:quartz"
+                      },
+                "S":  {
+                          "item":  "minecraft:bone"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "CMA",
+                    " AP",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_027"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

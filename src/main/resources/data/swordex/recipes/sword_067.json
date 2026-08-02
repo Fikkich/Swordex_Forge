@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:nether_star"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_066"
+                      },
+                "C":  {
+                          "item":  "minecraft:dragon_head"
+                      },
+                "A":  {
+                          "item":  "minecraft:ancient_debris"
+                      },
+                "S":  {
+                          "item":  "minecraft:end_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MCA",
+                    " P ",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_067"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

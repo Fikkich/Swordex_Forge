@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:cobblestone"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_009"
+                      },
+                "C":  {
+                          "item":  "minecraft:charcoal"
+                      },
+                "A":  {
+                          "item":  "minecraft:flint"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "M M",
+                    "ACA",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_010"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

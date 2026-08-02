@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:glowstone_dust"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_029"
+                      },
+                "C":  {
+                          "item":  "minecraft:gold_ingot"
+                      },
+                "A":  {
+                          "item":  "minecraft:nautilus_shell"
+                      },
+                "S":  {
+                          "item":  "minecraft:bone"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MCM",
+                    "APA",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_030"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

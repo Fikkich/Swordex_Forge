@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:end_crystal"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_067"
+                      },
+                "C":  {
+                          "item":  "minecraft:nether_star"
+                      },
+                "A":  {
+                          "item":  "minecraft:netherite_ingot"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " A ",
+                    "MCM",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_068"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

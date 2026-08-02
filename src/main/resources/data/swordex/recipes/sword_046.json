@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:dragon_breath"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_045"
+                      },
+                "C":  {
+                          "item":  "minecraft:obsidian"
+                      },
+                "A":  {
+                          "item":  "minecraft:obsidian"
+                      },
+                "S":  {
+                          "item":  "minecraft:blaze_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MCM",
+                    "APA",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_046"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

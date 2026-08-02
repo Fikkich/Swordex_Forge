@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:compass"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_069"
+                      },
+                "C":  {
+                          "item":  "minecraft:netherite_ingot"
+                      },
+                "A":  {
+                          "item":  "minecraft:enchanted_golden_apple"
+                      },
+                "S":  {
+                          "item":  "minecraft:end_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " C ",
+                    "AMP",
+                    " MS"
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_070"
+               },
+    "type":  "minecraft:crafting_shaped"
+}
