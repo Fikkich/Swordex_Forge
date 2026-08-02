@@ -46,7 +46,7 @@ public final class SwordexHudRenderer {
         SwordRarity rarity = SwordRarity.of(index);
         int mastery = SwordMastery.level(stack);
         float cooldown = minecraft.player.getCooldowns()
-                .getCooldownPercent(stack, 0.0F);
+                .getCooldownPercent(stack.getItem(), 0.0F);
         int totalTicks = SwordAbilities.cooldownTicks(index, stack);
         int seconds = (int) Math.ceil(cooldown * totalTicks / 20.0F);
 

@@ -17,16 +17,11 @@ out
 build
 .gradle
 
-# local multi-version workspace (each released version lives in a Git branch)
-ports/
-
-# generated assets and local test output
+# local runtime and test output
 run-data/
+ports/
 *.log
 *-test-state.json
-runclient-*.json
-
-# operating systems
 .DS_Store
 Thumbs.db
 
@@ -35,5 +30,4 @@ eclipse
 run
 
 # Files from Forge MDK
-forge_README.txt
 forge*changelog.txt

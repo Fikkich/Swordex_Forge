@@ -1,10 +1,8 @@
 package com.swordex;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 
 public final class SwordMastery {
     public static final int MAX_LEVEL = 10;
@@ -35,8 +33,7 @@ public final class SwordMastery {
     private SwordMastery() {}
 
     public static int xp(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? 0 : data.copyTag().getIntOr(XP_KEY, 0);
+        return stack.getOrCreateTag().getInt(XP_KEY);
     }
 
     public static int level(ItemStack stack) {
@@ -62,8 +59,7 @@ public final class SwordMastery {
         if (!(stack.getItem() instanceof SwordexSwordItem) || amount <= 0) return;
         int previous = level(stack);
         int capped = Math.min(threshold(MAX_LEVEL), xp(stack) + amount);
-        CustomData.update(DataComponents.CUSTOM_DATA, stack,
-                tag -> tag.putInt(XP_KEY, capped));
+        stack.getOrCreateTag().putInt(XP_KEY, capped);
         int current = level(stack);
         if (current > previous) {
             player.displayClientMessage(Component.literal(SwordexLanguage.text(
@@ -99,8 +95,7 @@ public final class SwordMastery {
     }
 
     public static Specialization specialization(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        int value = data == null ? 0 : data.copyTag().getIntOr(SPECIALIZATION_KEY, 0);
+        int value = stack.getOrCreateTag().getInt(SPECIALIZATION_KEY);
         Specialization[] values = Specialization.values();
         return value >= 0 && value < values.length ? values[value] : Specialization.NONE;
     }
@@ -121,8 +116,7 @@ public final class SwordMastery {
         Specialization current = specialization(stack);
         Specialization[] values = Specialization.values();
         Specialization next = values[current.ordinal() % (values.length - 1) + 1];
-        CustomData.update(DataComponents.CUSTOM_DATA, stack,
-                tag -> tag.putInt(SPECIALIZATION_KEY, next.ordinal()));
+        stack.getOrCreateTag().putInt(SPECIALIZATION_KEY, next.ordinal());
         player.displayClientMessage(Component.literal(SwordexLanguage.text(
                 "Ветвь меча: ", "Sword path: ") + next.displayName()
                 + " " + specializationRank(stack) + "/3"), true);

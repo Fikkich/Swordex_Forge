@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:phantom_membrane"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_023"
+                      },
+                "C":  {
+                          "item":  "minecraft:nautilus_shell"
+                      },
+                "A":  {
+                          "item":  "minecraft:magma_cream"
+                      },
+                "S":  {
+                          "item":  "minecraft:bone"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " AM",
+                    "MCP",
+                    "S  "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_024"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

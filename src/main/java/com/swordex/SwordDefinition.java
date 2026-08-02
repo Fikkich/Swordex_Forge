@@ -179,7 +179,7 @@ public record SwordDefinition(
             case 2 -> Items.BONE;
             case 3 -> Items.IRON_INGOT;
             case 4 -> Items.BLAZE_ROD;
-            case 5 -> Items.BREEZE_ROD;
+            case 5 -> Items.BLAZE_ROD;
             default -> Items.END_ROD;
         };
     }
@@ -226,7 +226,7 @@ public record SwordDefinition(
             default -> switch (variant) {
                 case 0 -> Items.NETHERITE_INGOT; case 1 -> Items.ANCIENT_DEBRIS;
                 case 2 -> Items.NETHER_STAR; case 3 -> Items.END_CRYSTAL;
-                case 4 -> Items.HEAVY_CORE; case 5 -> Items.OMINOUS_TRIAL_KEY;
+                case 4 -> Items.NETHERITE_BLOCK; case 5 -> Items.RECOVERY_COMPASS;
                 case 6 -> Items.ENCHANTED_GOLDEN_APPLE; default -> Items.DRAGON_HEAD;
             };
         };
@@ -244,8 +244,8 @@ public record SwordDefinition(
             case 14 -> Items.SHULKER_SHELL; case 15 -> Items.ENDER_EYE;
             case 16 -> Items.CRYING_OBSIDIAN; case 17 -> Items.RESPAWN_ANCHOR;
             case 18 -> Items.BEACON; case 19 -> Items.TOTEM_OF_UNDYING;
-            case 20 -> Items.HEAVY_CORE; case 21 -> Items.OMINOUS_TRIAL_KEY;
-            case 22 -> Items.BREEZE_ROD; case 23 -> Items.WIND_CHARGE;
+            case 20 -> Items.NETHERITE_BLOCK; case 21 -> Items.RECOVERY_COMPASS;
+            case 22 -> Items.BLAZE_ROD; case 23 -> Items.FIRE_CHARGE;
             case 24 -> Items.SCULK_CATALYST; case 25 -> Items.SCULK_SHRIEKER;
             case 26 -> Items.ENCHANTED_GOLDEN_APPLE; case 27 -> Items.GHAST_TEAR;
             case 28 -> Items.PHANTOM_MEMBRANE; case 29 -> Items.NAUTILUS_SHELL;

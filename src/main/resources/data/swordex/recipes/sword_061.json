@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:heavy_core"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_060"
+                      },
+                "C":  {
+                          "item":  "minecraft:ominous_trial_key"
+                      },
+                "A":  {
+                          "item":  "minecraft:dragon_head"
+                      },
+                "S":  {
+                          "item":  "minecraft:end_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "ACA",
+                    "MPM",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_061"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

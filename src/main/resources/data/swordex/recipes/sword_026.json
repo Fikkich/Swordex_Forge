@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:amethyst_shard"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_025"
+                      },
+                "C":  {
+                          "item":  "minecraft:magma_cream"
+                      },
+                "A":  {
+                          "item":  "minecraft:prismarine_shard"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "M M",
+                    "ACA",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_026"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

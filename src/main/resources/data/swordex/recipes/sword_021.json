@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:magma_cream"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_020"
+                      },
+                "C":  {
+                          "item":  "minecraft:glowstone_dust"
+                      },
+                "A":  {
+                          "item":  "minecraft:phantom_membrane"
+                      },
+                "S":  {
+                          "item":  "minecraft:bone"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "M A",
+                    "CPM",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_021"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -7,21 +7,35 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import org.lwjgl.glfw.GLFW;
 
 public final class ClientSetup {
     private static final KeyMapping OPEN_SWORD_EX = new KeyMapping(
-            "key.swordex.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, KeyMapping.Category.INVENTORY);
+            "key.swordex.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N,
+            "key.categories.inventory");
     private ClientSetup() {}
 
-    public static void registerHudOverlay() {
-        AddGuiOverlayLayersEvent.BUS.addListener(overlayEvent ->
-                overlayEvent.getLayeredDraw().add(SwordexMod.id("swordex_hint"),
-                        (graphics, tracker) -> SwordexHudRenderer.render(graphics)));
+    public static void register(IEventBus modBus) {
+        modBus.addListener(ClientSetup::onSetup);
+        modBus.addListener(ClientSetup::onRegisterKeys);
+        modBus.addListener(ClientSetup::onAddGuiLayers);
+        MinecraftForge.EVENT_BUS.addListener(ClientSetup::onClientTick);
+        MinecraftForge.EVENT_BUS.addListener(ClientSetup::addInventoryButton);
+    }
+
+    private static void onAddGuiLayers(RegisterGuiOverlaysEvent event) {
+        event.registerAboveAll("swordex_hint",
+                (gui, graphics, partialTick, width, height) -> SwordexHudRenderer.render(graphics));
+    }
+
+    private static void onRegisterKeys(RegisterKeyMappingsEvent event) {
+        event.register(OPEN_SWORD_EX);
     }
 
     public static void onSetup(FMLClientSetupEvent event) {
@@ -30,18 +44,18 @@ public final class ClientSetup {
             SwordexGuideData.load(Minecraft.getInstance().gameDirectory.toPath());
             MenuScreens.register(SwordexMod.GRAND_FORGE_MENU.get(), GrandForgeScreen::new);
         });
-        RegisterKeyMappingsEvent.BUS.addListener(e -> e.register(OPEN_SWORD_EX));
-        TickEvent.ClientTickEvent.Post.BUS.addListener(e -> {
-            Minecraft minecraft = Minecraft.getInstance();
-            while (OPEN_SWORD_EX.consumeClick()) {
-                if (minecraft.screen instanceof SwordexGuideScreen) {
-                    minecraft.setScreen(null);
-                } else {
-                    minecraft.setScreen(new SwordexGuideScreen(minecraft.screen));
-                }
+    }
+
+    private static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        Minecraft minecraft = Minecraft.getInstance();
+        while (OPEN_SWORD_EX.consumeClick()) {
+            if (minecraft.screen instanceof SwordexGuideScreen) {
+                minecraft.setScreen(null);
+            } else {
+                minecraft.setScreen(new SwordexGuideScreen(minecraft.screen));
             }
-        });
-        ScreenEvent.Init.Post.BUS.addListener(ClientSetup::addInventoryButton);
+        }
     }
 
     private static void addInventoryButton(ScreenEvent.Init.Post event) {

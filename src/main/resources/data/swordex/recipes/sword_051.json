@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:gold_block"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_050"
+                      },
+                "C":  {
+                          "item":  "minecraft:heart_of_the_sea"
+                      },
+                "A":  {
+                          "item":  "minecraft:emerald_block"
+                      },
+                "S":  {
+                          "item":  "minecraft:breeze_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MCA",
+                    " P ",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_051"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

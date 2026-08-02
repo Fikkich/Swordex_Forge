@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:ghast_tear"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_031"
+                      },
+                "C":  {
+                          "item":  "minecraft:rabbit_foot"
+                      },
+                "A":  {
+                          "item":  "minecraft:fire_charge"
+                      },
+                "S":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MAC",
+                    "CP ",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_032"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

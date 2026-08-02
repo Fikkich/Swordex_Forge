@@ -1,0 +1,39 @@
+{
+    "parent":  "swordex:hundred_worlds",
+    "criteria":  {
+                     "absolute":  {
+                                      "conditions":  {
+                                                         "items":  [
+                                                                       {
+                                                                           "items":  [
+                                                                                         "swordex:sword_100"
+                                                                                     ]
+                                                                       }
+                                                                   ]
+                                                     },
+                                      "trigger":  "minecraft:inventory_changed"
+                                  }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancement.swordex.absolute_swordex.description"
+                                    },
+                    "frame":  "challenge",
+                    "icon":  {
+                                 "count":  1,
+                                 "item":  "swordex:sword_100"
+                             },
+                    "title":  {
+                                  "translate":  "advancement.swordex.absolute_swordex.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "absolute"
+                         ]
+                     ],
+    "rewards":  {
+                    "experience":  10000
+                },
+    "sends_telemetry_event":  false
+}

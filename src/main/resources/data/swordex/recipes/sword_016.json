@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:glow_ink_sac"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_015"
+                      },
+                "C":  {
+                          "item":  "minecraft:slime_ball"
+                      },
+                "A":  {
+                          "item":  "minecraft:quartz"
+                      },
+                "S":  {
+                          "item":  "minecraft:bamboo"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MAC",
+                    "CP ",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_016"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

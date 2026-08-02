@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:emerald"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_033"
+                      },
+                "C":  {
+                          "item":  "minecraft:fire_charge"
+                      },
+                "A":  {
+                          "item":  "minecraft:ender_pearl"
+                      },
+                "S":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " AC",
+                    " MP",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_034"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

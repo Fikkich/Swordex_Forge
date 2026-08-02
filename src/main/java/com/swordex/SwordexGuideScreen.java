@@ -338,12 +338,12 @@ public final class SwordexGuideScreen extends Screen {
                 Item ingredient = definition.ingredientAt(
                         (row + offset) * 9 + col + offset);
                 if (ingredient != Items.AIR) {
-                    graphics.pose().pushMatrix();
+                    graphics.pose().pushPose();
                     float scale = dimension == 9 ? 0.49F : 0.88F;
-                    graphics.pose().translate(x + 1, y + 1);
-                    graphics.pose().scale(scale, scale);
+                    graphics.pose().translate(x + 1, y + 1, 0);
+                    graphics.pose().scale(scale, scale, 1.0F);
                     graphics.renderItem(new ItemStack(ingredient), 0, 0);
-                    graphics.pose().popMatrix();
+                    graphics.pose().popPose();
                 }
             }
         }

@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:heart_of_the_sea"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_055"
+                      },
+                "C":  {
+                          "item":  "minecraft:totem_of_undying"
+                      },
+                "A":  {
+                          "item":  "minecraft:sea_lantern"
+                      },
+                "S":  {
+                          "item":  "minecraft:breeze_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " AM",
+                    "MCP",
+                    "S  "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_056"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

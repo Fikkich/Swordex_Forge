@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:copper_ingot"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_003"
+                      },
+                "C":  {
+                          "item":  "minecraft:flint"
+                      },
+                "A":  {
+                          "item":  "minecraft:oak_planks"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " A ",
+                    "MCM",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_004"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

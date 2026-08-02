@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:fire_charge"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_036"
+                      },
+                "C":  {
+                          "item":  "minecraft:experience_bottle"
+                      },
+                "A":  {
+                          "item":  "minecraft:ghast_tear"
+                      },
+                "S":  {
+                          "item":  "minecraft:iron_ingot"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "M A",
+                    "CPM",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_037"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

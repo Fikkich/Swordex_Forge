@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:ender_eye"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_042"
+                      },
+                "C":  {
+                          "item":  "minecraft:echo_shard"
+                      },
+                "A":  {
+                          "item":  "minecraft:crying_obsidian"
+                      },
+                "S":  {
+                          "item":  "minecraft:blaze_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "CMA",
+                    " AP",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_043"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

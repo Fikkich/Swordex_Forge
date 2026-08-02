@@ -5,7 +5,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 
 /** Shared cut-corner visual language for every Swordex screen. */
@@ -109,13 +108,13 @@ public final class SwordexUi {
         }
 
         @Override
-        public void onPress(InputWithModifiers input) {
+        public void onPress() {
             SwordexLanguage.setEnglish(targetEnglish);
             action.run();
         }
 
         @Override
-        protected void renderContents(GuiGraphics graphics, int mouseX,
+        protected void renderWidget(GuiGraphics graphics, int mouseX,
                 int mouseY, float delta) {
             boolean selected = SwordexLanguage.isEnglish() == targetEnglish;
             int border = selected ? PURPLE_BRIGHT
@@ -166,12 +165,12 @@ public final class SwordexUi {
         }
 
         @Override
-        public void onPress(InputWithModifiers input) {
+        public void onPress() {
             if (active) action.run();
         }
 
         @Override
-        protected void renderContents(GuiGraphics graphics, int mouseX,
+        protected void renderWidget(GuiGraphics graphics, int mouseX,
                 int mouseY, float delta) {
             int activeAccent = active ? accent : 0xFF4A505B;
             int border = isHoveredOrFocused() && active

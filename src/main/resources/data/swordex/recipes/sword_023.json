@@ -1,0 +1,27 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:nautilus_shell"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_022"
+                      },
+                "C":  {
+                          "item":  "minecraft:prismarine_crystals"
+                      },
+                "A":  {
+                          "item":  "minecraft:glowstone_dust"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MCM",
+                    "A A",
+                    " P "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_023"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:enchanted_golden_apple"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_062"
+                      },
+                "C":  {
+                          "item":  "minecraft:end_crystal"
+                      },
+                "A":  {
+                          "item":  "minecraft:ominous_trial_key"
+                      },
+                "S":  {
+                          "item":  "minecraft:end_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "C A",
+                    "MPM",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_063"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

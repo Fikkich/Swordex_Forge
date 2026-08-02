@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:ominous_trial_key"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_061"
+                      },
+                "C":  {
+                          "item":  "minecraft:netherite_ingot"
+                      },
+                "A":  {
+                          "item":  "minecraft:enchanted_golden_apple"
+                      },
+                "S":  {
+                          "item":  "minecraft:end_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MCM",
+                    "APA",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_062"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

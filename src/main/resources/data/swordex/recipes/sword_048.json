@@ -1,0 +1,30 @@
+{
+    "key":  {
+                "M":  {
+                          "item":  "minecraft:echo_shard"
+                      },
+                "P":  {
+                          "item":  "swordex:sword_047"
+                      },
+                "C":  {
+                          "item":  "minecraft:sculk_catalyst"
+                      },
+                "A":  {
+                          "item":  "minecraft:shulker_shell"
+                      },
+                "S":  {
+                          "item":  "minecraft:blaze_rod"
+                      }
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "MAC",
+                    "CP ",
+                    " S "
+                ],
+    "result":  {
+                   "count":  1,
+                   "item":  "swordex:sword_048"
+               },
+    "type":  "minecraft:crafting_shaped"
+}

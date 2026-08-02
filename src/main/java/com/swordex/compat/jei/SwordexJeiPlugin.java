@@ -10,13 +10,13 @@ import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -28,12 +28,12 @@ import java.util.List;
  */
 @JeiPlugin
 public final class SwordexJeiPlugin implements IModPlugin {
-    private static final IRecipeType<SwordDefinition> GRAND_FORGE =
-            IRecipeType.create(SwordexMod.MOD_ID, "grand_forge",
+    private static final RecipeType<SwordDefinition> GRAND_FORGE =
+            RecipeType.create(SwordexMod.MOD_ID, "grand_forge",
                     SwordDefinition.class);
 
     @Override
-    public Identifier getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return SwordexMod.id("jei_plugin");
     }
 
@@ -62,8 +62,8 @@ public final class SwordexJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addCraftingStation(GRAND_FORGE,
-                SwordexMod.GRAND_FORGE_ITEM.get());
+        registration.addRecipeCatalyst(
+                new ItemStack(SwordexMod.GRAND_FORGE_ITEM.get()), GRAND_FORGE);
     }
 
     private static final class GrandForgeCategory
@@ -76,7 +76,7 @@ public final class SwordexJeiPlugin implements IModPlugin {
         }
 
         @Override
-        public IRecipeType<SwordDefinition> getRecipeType() {
+        public RecipeType<SwordDefinition> getRecipeType() {
             return GRAND_FORGE;
         }
 
@@ -111,11 +111,11 @@ public final class SwordexJeiPlugin implements IModPlugin {
                 int col = cell % 9;
                 builder.addInputSlot(2 + col * 18, 2 + row * 18)
                         .setStandardSlotBackground()
-                        .add(new ItemStack(item));
+                        .addItemStack(new ItemStack(item));
             }
             builder.addOutputSlot(188, 74)
                     .setOutputSlotBackground()
-                    .add(new ItemStack(SwordexMod.SWORDS
+                    .addItemStack(new ItemStack(SwordexMod.SWORDS
                             .get(recipe.index()).get()));
         }
 
@@ -128,7 +128,7 @@ public final class SwordexJeiPlugin implements IModPlugin {
         }
 
         @Override
-        public Identifier getIdentifier(SwordDefinition recipe) {
+        public ResourceLocation getRegistryName(SwordDefinition recipe) {
             return SwordexMod.id("grand_forge/" + recipe.id());
         }
     }

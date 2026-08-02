@@ -4,21 +4,19 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.golem.IronGolem;
-import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
+import net.minecraft.world.entity.projectile.LargeFireball;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -30,6 +28,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 /**
  * Server-authoritative implementation of the one hundred Swordex abilities.
@@ -43,8 +42,8 @@ public final class SwordAbilities {
     private SwordAbilities() {}
 
     public static void register() {
-        LivingDamageEvent.BUS.addListener(SwordAbilities::onDamage);
-        LivingDeathEvent.BUS.addListener(SwordAbilities::onDeath);
+        MinecraftForge.EVENT_BUS.addListener(SwordAbilities::onDamage);
+        MinecraftForge.EVENT_BUS.addListener(SwordAbilities::onDeath);
     }
 
     public static int cooldownSeconds(int index) {
@@ -63,8 +62,8 @@ public final class SwordAbilities {
     }
 
     public static boolean activate(ServerPlayer player, ItemStack sword, int index) {
-        if (player.getCooldowns().isOnCooldown(sword)) return false;
-        ServerLevel level = player.level();
+        if (player.getCooldowns().isOnCooldown(sword.getItem())) return false;
+        ServerLevel level = player.serverLevel();
         LivingEntity target = target(player, 32.0);
         ACTIVE_STACK.set(sword);
         ACTIVE_PLAYER.set(player);
@@ -72,19 +71,19 @@ public final class SwordAbilities {
         switch (index) {
             case 0 -> effectArea(player, 6, MobEffects.GLOWING, 160, 0, false);
             case 1 -> player.heal(3);
-            case 2 -> add(player, MobEffects.SPEED, 160, 0);
+            case 2 -> add(player, MobEffects.MOVEMENT_SPEED, 160, 0);
             case 3 -> pushArea(player, 5, 0.75, 0.18, false);
             case 4 -> extinguish(level, player.blockPosition(), 4);
             case 5 -> player.getFoodData().eat(4, 0.4F);
             case 6 -> add(player, MobEffects.NIGHT_VISION, 600, 0);
             case 7 -> add(player, MobEffects.WATER_BREATHING, 600, 0);
-            case 8 -> effectArea(player, 5, MobEffects.SLOWNESS, 100, 1, false);
+            case 8 -> effectArea(player, 5, MobEffects.MOVEMENT_SLOWDOWN, 100, 1, false);
             case 9 -> grow(level, player.blockPosition(), 4);
 
             case 10 -> fireRing(level, player.blockPosition(), 2);
             case 11 -> freezeArea(player, 5, 120, 1);
             case 12 -> effectArea(player, 5, MobEffects.POISON, 120, 0, false);
-            case 13 -> affect(target, MobEffects.SLOWNESS, 180, 4);
+            case 13 -> affect(target, MobEffects.MOVEMENT_SLOWDOWN, 180, 4);
             case 14 -> launch(player, 1.15, 0.85);
             case 15 -> fireballs(level, player, 1, 0, 1);
             case 16 -> frostTarget(player, target, 5, 220);
@@ -110,9 +109,9 @@ public final class SwordAbilities {
             case 34 -> { healArea(player, 8, 6); grow(level, player.blockPosition(), 6); }
             case 35 -> cleanseArea(player, 8, 2);
             case 36 -> swap(player, target);
-            case 37 -> effectArea(player, 8, MobEffects.SLOWNESS, 160, 5, false);
-            case 38 -> { add(player, MobEffects.INVISIBILITY, 300, 0); add(player, MobEffects.SPEED, 300, 1); }
-            case 39 -> { add(player, MobEffects.RESISTANCE, 300, 1); add(player, MobEffects.SLOWNESS, 300, 0); }
+            case 37 -> effectArea(player, 8, MobEffects.MOVEMENT_SLOWDOWN, 160, 5, false);
+            case 38 -> { add(player, MobEffects.INVISIBILITY, 300, 0); add(player, MobEffects.MOVEMENT_SPEED, 300, 1); }
+            case 39 -> { add(player, MobEffects.DAMAGE_RESISTANCE, 300, 1); add(player, MobEffects.MOVEMENT_SLOWDOWN, 300, 0); }
 
             case 40 -> chainLightning(player, target, 5, 7);
             case 41 -> { level.setWeatherParameters(0, 1800, true, true); lightningRain(level, player.position(), 7, 10); }
@@ -120,7 +119,7 @@ public final class SwordAbilities {
             case 43 -> pushArea(player, 9, 1.4, 0.8, false);
             case 44 -> lineBlast(player, 18, 9, 0.9);
             case 45 -> freezeArea(target == null ? player : target, 7, 300, 7);
-            case 46 -> { player.hurtServer(level, player.damageSources().magic(), 5); damageArea(player, 7, 18); }
+            case 46 -> { player.hurt(player.damageSources().magic(), 5); damageArea(player, 7, 18); }
             case 47 -> { affect(target, MobEffects.GLOWING, 500, 0); affect(target, MobEffects.WEAKNESS, 500, 2); }
             case 48 -> { player.heal(12); add(player, MobEffects.REGENERATION, 240, 2); fireRing(level, player.blockPosition(), 4); }
             case 49 -> summonGolems(level, player, 1, 2);
@@ -143,9 +142,9 @@ public final class SwordAbilities {
             case 64 -> { lightning(level, forward(player, 8)); launch(player, 2.2, 0.45); damageArea(player, 5, 12); }
             case 65 -> summonAttackers(level, player, target, EntityType.SKELETON, 6);
             case 66 -> { if (player.experienceLevel > 0) player.giveExperienceLevels(-1); player.heal(18); add(player, MobEffects.ABSORPTION, 500, 3); }
-            case 67 -> { player.heal(20); add(player, MobEffects.REGENERATION, 500, 3); add(player, MobEffects.RESISTANCE, 240, 3); }
+            case 67 -> { player.heal(20); add(player, MobEffects.REGENERATION, 500, 3); add(player, MobEffects.DAMAGE_RESISTANCE, 240, 3); }
             case 68 -> teleportForward(player, 32);
-            case 69 -> { add(player, MobEffects.STRENGTH, 500, 3); add(player, MobEffects.REGENERATION, 500, 2); }
+            case 69 -> { add(player, MobEffects.DAMAGE_BOOST, 500, 3); add(player, MobEffects.REGENERATION, 500, 2); }
 
             case 70 -> summonGolems(level, player, 5, 0);
             case 71 -> { level.setWeatherParameters(0, 3600, true, true); lightningRain(level, player.position(), 18, 16); }
@@ -165,13 +164,13 @@ public final class SwordAbilities {
             case 84 -> { pullArea(player, 20, 3.0, false); damageArea(player, 7, 45); }
             case 85 -> summonGolems(level, player, 10, 0);
             case 86 -> { level.setDayTime(1000); healArea(player, 20, 30); fireRing(level, player.blockPosition(), 9); }
-            case 87 -> { player.heal(player.getMaxHealth()); teleportForward(player, -18); add(player, MobEffects.RESISTANCE, 600, 4); }
+            case 87 -> { player.heal(player.getMaxHealth()); teleportForward(player, -18); add(player, MobEffects.DAMAGE_RESISTANCE, 600, 4); }
             case 88 -> elementalCrown(level, player);
             case 89 -> { pullArea(player, 24, 3.5, false); shockwave(player, 8, 60, 2.0); }
 
             case 90 -> { level.setWeatherParameters(0, 6000, true, true); lightningRain(level, player.position(), 24, 22); fireballs(level, player, 13, 55, 5); damageArea(player, 20, 55); }
             case 91 -> { player.heal(player.getMaxHealth()); player.getFoodData().eat(20, 1); summonGolems(level, player, 6, 6); beaconArea(player, 20, 900, 4); }
-            case 92 -> { launch(player, 3.0, 1.2); add(player, MobEffects.SPEED, 900, 5); add(player, MobEffects.STRENGTH, 900, 5); add(player, MobEffects.RESISTANCE, 900, 5); }
+            case 92 -> { launch(player, 3.0, 1.2); add(player, MobEffects.MOVEMENT_SPEED, 900, 5); add(player, MobEffects.DAMAGE_BOOST, 900, 5); add(player, MobEffects.DAMAGE_RESISTANCE, 900, 5); }
             case 93 -> { stasis(player, 28, 600); pushArea(player, 28, 0.1, -1.0, false); }
             case 94 -> { pullArea(player, 30, 4.5, false); chainLightning(player, target, 30, 24); damageArea(player, 9, 70); }
             case 95 -> { lightningRain(level, player.position(), 30, 25); meteorRing(level, player, 18, 16, 6); }
@@ -193,11 +192,10 @@ public final class SwordAbilities {
         runeCircle(level, player, SwordRarity.of(index).color(),
                 1.7 + index / 90.0);
         if (index >= 60) {
-            level.sendParticles(ColorParticleOption.create(ParticleTypes.FLASH,
-                            SwordRarity.of(index).color()), player.getX(),
+            level.sendParticles(ParticleTypes.FLASH, player.getX(),
                     player.getEyeY(), player.getZ(), 1, 0, 0, 0, 0);
             level.playSound(null, player.blockPosition(),
-                    SoundEvents.WEATHER_END_FLASH, SoundSource.PLAYERS,
+                    SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS,
                     0.65F, 0.9F + index / 400.0F);
         }
         if (index == 99) {
@@ -207,8 +205,9 @@ public final class SwordAbilities {
         }
         SwordMastery.addXp(sword, 8 + index / 15, player);
         int cooldown = cooldownTicks(index, sword);
-        player.getCooldowns().addCooldown(sword, cooldown);
-        sword.hurtAndBreak(1 + index / 25, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        player.getCooldowns().addCooldown(sword.getItem(), cooldown);
+        sword.hurtAndBreak(1 + index / 25, player,
+                living -> living.broadcastBreakEvent(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
         particles(level, SwordMastery.level(sword) >= SwordMastery.MAX_LEVEL
                         ? ParticleTypes.END_ROD : index < 30 ? ParticleTypes.ENCHANT
                         : index < 70 ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.PORTAL,
@@ -241,7 +240,7 @@ public final class SwordAbilities {
         }
         switch (index % 8) {
             case 0 -> target.addEffect(new MobEffectInstance(MobEffects.GLOWING, duration));
-            case 1 -> target.igniteForSeconds(1.5F + index / 30F);
+            case 1 -> target.setSecondsOnFire(Math.max(1, Math.round(1.5F + index / 30F)));
             case 2 -> target.setTicksFrozen(Math.min(700, target.getTicksFrozen() + duration));
             case 3 -> target.addEffect(new MobEffectInstance(MobEffects.POISON, duration, index / 35));
             case 4 -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, duration, index / 40));
@@ -281,27 +280,26 @@ public final class SwordAbilities {
                 .orElse(null);
     }
 
-    private static void add(LivingEntity entity, net.minecraft.core.Holder<MobEffect> effect,
+    private static void add(LivingEntity entity, MobEffect effect,
             int ticks, int amplifier) {
         entity.addEffect(new MobEffectInstance(effect, ticks, amplifier));
     }
 
-    private static void affect(LivingEntity entity, net.minecraft.core.Holder<MobEffect> effect,
+    private static void affect(LivingEntity entity, MobEffect effect,
             int ticks, int amplifier) {
         if (entity != null) add(entity, effect, ticks, amplifier);
     }
 
     private static void effectArea(LivingEntity center, double radius,
-            net.minecraft.core.Holder<MobEffect> effect, int ticks, int amplifier,
+            MobEffect effect, int ticks, int amplifier,
             boolean allies) {
         nearby(center, radius, allies).forEach(e -> add(e, effect, ticks, amplifier));
     }
 
     private static void damageArea(ServerPlayer player, double radius, float damage) {
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
         nearby(player, radius, false).forEach(e ->
-                e.hurtServer(level, player.damageSources().playerAttack(player),
-                        scaledDamage(damage)));
+                e.hurt(player.damageSources().playerAttack(player), scaledDamage(damage)));
     }
 
     private static void shockwave(ServerPlayer player, double radius, float damage, double force) {
@@ -334,7 +332,7 @@ public final class SwordAbilities {
     private static void freezeArea(LivingEntity center, double radius, int ticks, int amplifier) {
         for (LivingEntity entity : nearby(center, radius, false)) {
             entity.setTicksFrozen(Math.min(1000, entity.getTicksFrozen() + ticks));
-            add(entity, MobEffects.SLOWNESS, ticks, amplifier);
+            add(entity, MobEffects.MOVEMENT_SLOWDOWN, ticks, amplifier);
         }
     }
 
@@ -342,14 +340,13 @@ public final class SwordAbilities {
             float damage, int ticks) {
         if (target == null) return;
         target.setTicksFrozen(Math.min(900, target.getTicksFrozen() + ticks));
-        add(target, MobEffects.SLOWNESS, ticks, 4);
-        target.hurtServer(player.level(), player.damageSources().freeze(),
-                scaledDamage(damage));
+        add(target, MobEffects.MOVEMENT_SLOWDOWN, ticks, 4);
+        target.hurt(player.damageSources().freeze(), scaledDamage(damage));
     }
 
     private static void chainLightning(ServerPlayer player, LivingEntity first,
             int limit, float damage) {
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
         Vec3 center = first == null ? player.position() : first.position();
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
                 new AABB(center, center).inflate(18), e -> e != player && e.isAlive());
@@ -357,13 +354,12 @@ public final class SwordAbilities {
         for (int i = 0; i < Math.min(limit, targets.size()); i++) {
             LivingEntity entity = targets.get(i);
             lightning(level, entity.position());
-            entity.hurtServer(level, player.damageSources().lightningBolt(),
-                    scaledDamage(damage));
+            entity.hurt(player.damageSources().lightningBolt(), scaledDamage(damage));
         }
     }
 
     private static void lightning(ServerLevel level, Vec3 position) {
-        Entity bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        Entity bolt = EntityType.LIGHTNING_BOLT.create(level);
         if (bolt != null) {
             bolt.setPos(position);
             level.addFreshEntity(bolt);
@@ -384,8 +380,9 @@ public final class SwordAbilities {
         for (int i = 0; i < count; i++) {
             double offset = count == 1 ? 0 : (i - (count - 1) / 2.0) * spreadDegrees / count;
             Vec3 direction = player.getLookAngle().yRot((float) Math.toRadians(offset));
+            Vec3 acceleration = direction.scale(1.5);
             LargeFireball fireball = new LargeFireball(level, player,
-                    direction.scale(1.5), power);
+                    acceleration.x, acceleration.y, acceleration.z, power);
             fireball.setPos(player.getEyePosition().add(direction));
             level.addFreshEntity(fireball);
         }
@@ -399,7 +396,7 @@ public final class SwordAbilities {
                     Math.sin(angle) * radius);
             LivingEntity owner = ACTIVE_PLAYER.get() == null ? center : ACTIVE_PLAYER.get();
             LargeFireball fireball = new LargeFireball(level, owner,
-                    new Vec3(0, -1.5, 0), power);
+                    0, -1.5, 0, power);
             fireball.setPos(target.add(0, 14 + i % 4, 0));
             level.addFreshEntity(fireball);
         }
@@ -411,21 +408,21 @@ public final class SwordAbilities {
         if (iron > 0) iron += bonus;
         if (snow > 0) snow += bonus;
         for (int i = 0; i < iron; i++) {
-            Mob mob = EntityType.IRON_GOLEM.create(level, EntitySpawnReason.EVENT);
+            Mob mob = EntityType.IRON_GOLEM.create(level);
             if (mob instanceof IronGolem golem) {
                 golem.setPlayerCreated(true);
                 placeSummon(level, player, golem, i, iron + snow);
             }
         }
         for (int i = 0; i < snow; i++) {
-            Mob golem = EntityType.SNOW_GOLEM.create(level, EntitySpawnReason.EVENT);
+            Mob golem = EntityType.SNOW_GOLEM.create(level);
             if (golem != null) placeSummon(level, player, golem, iron + i, iron + snow);
         }
     }
 
     private static void summonWolf(ServerLevel level, ServerPlayer player,
             LivingEntity target) {
-        Mob mob = EntityType.WOLF.create(level, EntitySpawnReason.EVENT);
+        Mob mob = EntityType.WOLF.create(level);
         if (mob instanceof Wolf wolf) {
             wolf.tame(player);
             if (target != null) wolf.setTarget(target);
@@ -437,7 +434,7 @@ public final class SwordAbilities {
             LivingEntity target, EntityType<? extends Mob> type, int count) {
         count += summonerBonus();
         for (int i = 0; i < count; i++) {
-            Mob mob = type.create(level, EntitySpawnReason.EVENT);
+            Mob mob = type.create(level);
             if (mob != null) {
                 if (target != null) mob.setTarget(target);
                 placeSummon(level, player, mob, i, count);
@@ -456,7 +453,7 @@ public final class SwordAbilities {
     private static void healArea(ServerPlayer player, double radius, float amount) {
         player.heal(amount);
         nearby(player, radius, true).forEach(entity -> entity.heal(amount));
-        particles(player.level(), ParticleTypes.HEART,
+        particles(player.serverLevel(), ParticleTypes.HEART,
                 player.position().add(0, 1, 0), 36, radius / 3);
     }
 
@@ -471,22 +468,22 @@ public final class SwordAbilities {
 
     private static void beaconArea(ServerPlayer player, double radius,
             int duration, int amplifier) {
-        add(player, MobEffects.SPEED, duration, amplifier);
-        add(player, MobEffects.STRENGTH, duration, amplifier);
-        add(player, MobEffects.RESISTANCE, duration, amplifier);
+        add(player, MobEffects.MOVEMENT_SPEED, duration, amplifier);
+        add(player, MobEffects.DAMAGE_BOOST, duration, amplifier);
+        add(player, MobEffects.DAMAGE_RESISTANCE, duration, amplifier);
         add(player, MobEffects.REGENERATION, duration, amplifier);
         for (LivingEntity ally : nearby(player, radius, true)) {
-            add(ally, MobEffects.SPEED, duration, amplifier);
-            add(ally, MobEffects.STRENGTH, duration, amplifier);
-            add(ally, MobEffects.RESISTANCE, duration, amplifier);
+            add(ally, MobEffects.MOVEMENT_SPEED, duration, amplifier);
+            add(ally, MobEffects.DAMAGE_BOOST, duration, amplifier);
+            add(ally, MobEffects.DAMAGE_RESISTANCE, duration, amplifier);
         }
     }
 
     private static void stasis(ServerPlayer player, double radius, int duration) {
         for (LivingEntity entity : nearby(player, radius, false)) {
-            add(entity, MobEffects.SLOWNESS, duration, 20);
-            add(entity, MobEffects.MINING_FATIGUE, duration, 10);
-            add(entity, MobEffects.JUMP_BOOST, duration, 128);
+            add(entity, MobEffects.MOVEMENT_SLOWDOWN, duration, 20);
+            add(entity, MobEffects.DIG_SLOWDOWN, duration, 10);
+            add(entity, MobEffects.JUMP, duration, 128);
             entity.setDeltaMovement(Vec3.ZERO);
         }
     }
@@ -500,14 +497,13 @@ public final class SwordAbilities {
 
     private static void lineBlast(ServerPlayer player, int length,
             float damage, double launch) {
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
         Vec3 look = player.getLookAngle();
         for (int step = 2; step <= length; step += 2) {
             Vec3 point = player.position().add(look.scale(step));
             for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class,
                     new AABB(point, point).inflate(1.8), e -> e != player && e.isAlive())) {
-                entity.hurtServer(level, player.damageSources().playerAttack(player),
-                        scaledDamage(damage));
+                entity.hurt(player.damageSources().playerAttack(player), scaledDamage(damage));
                 entity.push(look.x * launch, 0.35, look.z * launch);
             }
             particles(level, ParticleTypes.SWEEP_ATTACK, point.add(0, 1, 0), 3, 0.4);
@@ -629,7 +625,7 @@ public final class SwordAbilities {
             case 1 -> SoundEvents.BLAZE_SHOOT;
             case 2 -> SoundEvents.GLASS_BREAK;
             case 3 -> SoundEvents.LIGHTNING_BOLT_THUNDER;
-            case 4 -> SoundEvents.BREEZE_SHOOT;
+            case 4 -> SoundEvents.BLAZE_SHOOT;
             case 5 -> SoundEvents.BEACON_ACTIVATE;
             case 6 -> SoundEvents.ENDERMAN_TELEPORT;
             case 7 -> SoundEvents.IRON_GOLEM_REPAIR;
@@ -698,7 +694,7 @@ public final class SwordAbilities {
             add(player, MobEffects.ABSORPTION, 100 + rank * 60, rank - 1);
             for (LivingEntity ally : nearby(player, 5 + rank * 2, true)) {
                 ally.heal(1.5F * rank);
-                add(ally, MobEffects.RESISTANCE, 80 + rank * 40, rank - 1);
+                add(ally, MobEffects.DAMAGE_RESISTANCE, 80 + rank * 40, rank - 1);
             }
         }
     }
