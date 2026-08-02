@@ -1,0 +1,30 @@
+{
+  "parent": "swordex:master_nine_by_nine",
+  "criteria": {
+    "mastery": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.swordex.legendary_mastery.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "swordex:sword_080"
+    },
+    "title": {
+      "translate": "advancement.swordex.legendary_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "mastery"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  },
+  "sends_telemetry_event": false
+}

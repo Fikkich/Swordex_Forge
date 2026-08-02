@@ -1,0 +1,39 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# local multi-version workspace (each released version lives in a Git branch)
+ports/
+
+# generated assets and local test output
+run-data/
+*.log
+*-test-state.json
+runclient-*.json
+
+# operating systems
+.DS_Store
+Thumbs.db
+
+# other
+eclipse
+run
+
+# Files from Forge MDK
+forge_README.txt
+forge*changelog.txt

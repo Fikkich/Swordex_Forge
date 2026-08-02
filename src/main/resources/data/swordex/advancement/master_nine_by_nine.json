@@ -1,0 +1,34 @@
+{
+  "parent": "swordex:novice_smith",
+  "criteria": {
+    "advanced_blade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "swordex:sword_071"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.swordex.master_nine_by_nine.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "swordex:sword_071"
+    },
+    "title": {
+      "translate": "advancement.swordex.master_nine_by_nine.title"
+    }
+  },
+  "requirements": [
+    [
+      "advanced_blade"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

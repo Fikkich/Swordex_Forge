@@ -1,0 +1,12 @@
+﻿{
+    "textures":  {
+                     "north":  "swordex:block/grand_forge_front",
+                     "south":  "swordex:block/grand_forge_side",
+                     "up":  "swordex:block/grand_forge_top",
+                     "west":  "swordex:block/grand_forge_side",
+                     "particle":  "swordex:block/grand_forge_side",
+                     "east":  "swordex:block/grand_forge_side",
+                     "down":  "swordex:block/grand_forge_bottom"
+                 },
+    "parent":  "minecraft:block/cube"
+}

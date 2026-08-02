@@ -1,0 +1,20 @@
+﻿{
+    "key":  {
+                "M":  "minecraft:lapis_lazuli",
+                "P":  "swordex:sword_011",
+                "C":  "minecraft:redstone",
+                "A":  "minecraft:iron_ingot",
+                "S":  "minecraft:bamboo"
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "AMC",
+                    "MP ",
+                    "S  "
+                ],
+    "result":  {
+                   "id":  "swordex:sword_012",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

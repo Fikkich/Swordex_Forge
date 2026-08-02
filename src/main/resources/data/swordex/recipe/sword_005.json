@@ -1,0 +1,20 @@
+﻿{
+    "key":  {
+                "M":  "minecraft:charcoal",
+                "P":  "swordex:sword_004",
+                "C":  "minecraft:leather",
+                "A":  "minecraft:clay_ball",
+                "S":  "minecraft:stick"
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "M A",
+                    "CPM",
+                    " S "
+                ],
+    "result":  {
+                   "id":  "swordex:sword_005",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

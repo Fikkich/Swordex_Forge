@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "first_blade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#swordex:swords"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "translate": "advancement.swordex.first_blade.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "swordex:sword_001"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.swordex.first_blade.title"
+    }
+  },
+  "requirements": [
+    [
+      "first_blade"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

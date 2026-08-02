@@ -1,0 +1,33 @@
+{
+  "parent": "swordex:first_blade",
+  "criteria": {
+    "forge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "swordex:grand_forge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.swordex.novice_smith.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "swordex:grand_forge"
+    },
+    "title": {
+      "translate": "advancement.swordex.novice_smith.title"
+    }
+  },
+  "requirements": [
+    [
+      "forge"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

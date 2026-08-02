@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible Swordex problem
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft and Forge version
+      placeholder: Minecraft 1.21.11, Forge 61.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the steps needed to reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Attach the relevant latest.log or crash report.

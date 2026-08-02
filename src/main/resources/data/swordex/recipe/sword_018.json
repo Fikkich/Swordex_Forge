@@ -1,0 +1,20 @@
+﻿{
+    "key":  {
+                "M":  "minecraft:gold_nugget",
+                "P":  "swordex:sword_017",
+                "C":  "minecraft:quartz",
+                "A":  "minecraft:redstone",
+                "S":  "minecraft:bamboo"
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " AC",
+                    " MP",
+                    " S "
+                ],
+    "result":  {
+                   "id":  "swordex:sword_018",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

@@ -1,0 +1,17 @@
+﻿{
+    "key":  {
+                "M":  "minecraft:obsidian",
+                "P":  "swordex:sword_048"
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " M ",
+                    " M ",
+                    " P "
+                ],
+    "result":  {
+                   "id":  "swordex:sword_049",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

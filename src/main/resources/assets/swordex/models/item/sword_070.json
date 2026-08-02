@@ -1,0 +1,42 @@
+﻿{
+    "parent":  "minecraft:item/handheld",
+    "display":  {
+                    "firstperson_righthand":  {
+                                                  "translation":  [
+                                                                      1.13,
+                                                                      3.2,
+                                                                      1.13
+                                                                  ],
+                                                  "rotation":  [
+                                                                   0,
+                                                                   -90,
+                                                                   25
+                                                               ],
+                                                  "scale":  [
+                                                                1.065,
+                                                                1.065,
+                                                                1.065
+                                                            ]
+                                              },
+                    "thirdperson_righthand":  {
+                                                  "translation":  [
+                                                                      0,
+                                                                      4,
+                                                                      0.5
+                                                                  ],
+                                                  "rotation":  [
+                                                                   0,
+                                                                   -90,
+                                                                   55
+                                                               ],
+                                                  "scale":  [
+                                                                1.065,
+                                                                1.065,
+                                                                1.065
+                                                            ]
+                                              }
+                },
+    "textures":  {
+                     "layer0":  "swordex:item/sword_070"
+                 }
+}

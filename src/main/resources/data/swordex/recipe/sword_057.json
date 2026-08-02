@@ -1,0 +1,19 @@
+﻿{
+    "key":  {
+                "M":  "minecraft:diamond_block",
+                "P":  "swordex:sword_056",
+                "C":  "minecraft:emerald_block",
+                "A":  "minecraft:amethyst_block"
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    "CAC",
+                    " M ",
+                    " P "
+                ],
+    "result":  {
+                   "id":  "swordex:sword_057",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}

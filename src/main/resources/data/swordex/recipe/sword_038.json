@@ -1,0 +1,20 @@
+﻿{
+    "key":  {
+                "M":  "minecraft:experience_bottle",
+                "P":  "swordex:sword_037",
+                "C":  "minecraft:diamond",
+                "A":  "minecraft:rabbit_foot",
+                "S":  "minecraft:iron_ingot"
+            },
+    "category":  "equipment",
+    "pattern":  [
+                    " C ",
+                    "AMP",
+                    " MS"
+                ],
+    "result":  {
+                   "id":  "swordex:sword_038",
+                   "count":  1
+               },
+    "type":  "minecraft:crafting_shaped"
+}
